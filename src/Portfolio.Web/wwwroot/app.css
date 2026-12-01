@@ -344,7 +344,10 @@ a:hover .arr, button:hover .arr { transform: translateX(3px); }
     white-space: nowrap;
 }
 .status-wip, .status-open { background: var(--chip); color: var(--body); }
-.status-wip .dot { background: var(--muted); animation: none; }
+.status-wip .dot { background: var(--accent); }
+/* Em breve: ainda não começou. Contorno tracejado, sem pulso. */
+.status-soon { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.status-soon .dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); animation: none; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .chips li,

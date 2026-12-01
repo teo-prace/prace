@@ -104,12 +104,14 @@ public sealed class ProjectStatusLabels
     public string Live { get; init; } = "";
     public string Open { get; init; } = "";
     public string Wip { get; init; } = "";
+    public string Soon { get; init; } = "";
 
     public string For(string status) => status switch
     {
         "live" => Live,
         "open" => Open,
         "wip" => Wip,
+        "soon" => Soon,
         _ => status
     };
 }
@@ -120,7 +122,7 @@ public sealed class ProjectItem
     public string Slug { get; init; } = "";
     // Reservado: ordem de destaque na Home no futuro.
     public bool Featured { get; init; }
-    // live | open | wip (chave em statusLabels)
+    // live | open | wip | soon (chave em statusLabels)
     public string Status { get; init; } = "";
     public string Title { get; init; } = "";
     public string Tagline { get; init; } = "";

@@ -22,22 +22,23 @@
   },
   "home": {
     "title": "Mateus Ceccagno · AI Engineer · .NET",
-    "description": "Mateus Prado Ceccagno, AI Engineer. Constrói com IA sobre .NET moderno e Azure, com experiência em sistemas legados Microsoft.",
+    "description": "Mateus Prado Ceccagno, AI Engineer. Constrói apps com LLM, pipelines de RAG e agentes com Python e .NET moderno, com experiência em sistemas legados Microsoft.",
     "eyebrow": "Mateus Prado Ceccagno",
     "openToRoles": "Aberto a vagas em IA",
     "headline": "AI Engineer. *Com base em .NET.*",
-    "lead": "Construo com IA sobre **.NET** moderno e **Azure**, com experiência em sistemas legados Microsoft, do VB6 ao WebForms.",
+    "lead": "Construo **apps com LLM, RAG e agentes** com Python e **.NET** moderno, sobre uma base de sistemas legados Microsoft, do VB6 ao WebForms.",
     "ctaPrimary": "Ver projetos",
     "ctaSecondary": "Falar comigo",
     // A ordem importa: IA primeiro, legado por último.
     "edge": {
       "tag": "O que eu trago",
-      "title": "IA, .NET moderno *e o legado por baixo.*",
+      "title": "LLMs, .NET moderno *e o legado por baixo.*",
       "items": [
         {
           "icon": "spark",
-          "title": "IA no processo",
-          "text": "Ferramentas de IA aceleram como leio e escrevo código. Decisões, validação e testes ficam comigo."
+          "title": "Engenharia de LLM",
+          "text": "Do prompt ao agente, medido antes de ir para produção.",
+          "chips": [ "OpenAI · Anthropic · Gemini", "RAG", "Embeddings", "Bancos vetoriais", "Tool calling", "Agentes", "LoRA / QLoRA", "Hugging Face", "Evals" ]
         },
         {
           "icon": "stack",
@@ -72,11 +73,12 @@
     "metaTitle": "Projetos · Mateus Ceccagno",
     "description": "Projetos de Mateus Prado Ceccagno, AI Engineer: este site no Azure e projetos de engenharia de IA feitos em público.",
     "title": "O que eu *construo.*",
-    "intro": "Artefatos reais, código aberto. Projetos de engenharia de IA entram aqui conforme ficam prontos.",
+    "intro": "Artefatos reais, código aberto. Projetos de engenharia de IA são feitos em público e entram aqui conforme ficam prontos.",
     "statusLabels": {
       "live": "No ar",
       "open": "Código aberto",
-      "wip": "Em andamento"
+      "wip": "Em andamento",
+      "soon": "Em breve"
     },
     "items": [
       {
@@ -105,13 +107,75 @@
           { "text": "Ver no GitHub", "url": "https://github.com/teo-prace/prace", "kind": "repo" },
           { "text": "Abrir site", "url": "https://prace.dev", "kind": "site" }
         ]
+      },
+      {
+        "slug": "llm-engineering-lab",
+        "featured": false,
+        "status": "wip",
+        "title": "LLM Engineering Lab",
+        "tagline": "Oito projetos práticos com LLM, da primeira chamada de API a agentes autônomos. Feito em público, uma semana por vez.",
+        "note": "O repositório fica público quando a primeira semana estiver pronta.",
+        "highlights": [
+          "Modelos de ponta e open source lado a lado: OpenAI, Anthropic, Gemini, Ollama",
+          "Assistentes com tool calling e interface em Gradio: texto, voz e imagem",
+          "RAG com chunking, embeddings e avaliação de busca (Recall@K, MRR)",
+          "Fine-tuning: um modelo de ponta e QLoRA em um modelo aberto"
+        ],
+        "metrics": [],
+        "tags": [ "Python", "LiteLLM", "LangChain", "Gradio", "Hugging Face", "Chroma", "QLoRA" ],
+        "links": []
+      },
+      {
+        "slug": "legacy-to-csharp-benchmark",
+        "featured": false,
+        "status": "soon",
+        "title": "Legado para C#, por LLM",
+        "tagline": "Qual modelo moderniza melhor código legado Microsoft? Um benchmark de VB para C# moderno, conferido por testes.",
+        "highlights": [
+          "Os mesmos trechos legados, vários modelos de ponta e abertos",
+          "C# gerado compilado e executado com dotnet, saídas conferidas por testes",
+          "Ranking por correção e velocidade"
+        ],
+        "metrics": [],
+        "tags": [ "C#", ".NET", "VB.NET", "Geração de código", "Benchmark" ],
+        "links": []
+      },
+      {
+        "slug": "migration-playbook-rag",
+        "featured": false,
+        "status": "soon",
+        "title": "RAG do Playbook de Migração",
+        "tagline": "Pergunte qualquer coisa a um playbook de migração .NET. Respostas com fonte e uma nota para cada resposta.",
+        "highlights": [
+          "Chunking e embeddings em um banco vetorial",
+          "Busca medida com Recall@K e MRR em um conjunto de testes próprio",
+          "LLM como juiz da qualidade das respostas"
+        ],
+        "metrics": [],
+        "tags": [ "RAG", "Embeddings", "Chroma", "Evals" ],
+        "links": []
+      },
+      {
+        "slug": "autonomous-agents",
+        "featured": false,
+        "status": "soon",
+        "title": "Agentes autônomos",
+        "tagline": "Um time de agentes que lê feeds, estima preço de ofertas com um modelo ajustado e aponta vagas de engenharia de IA que combinam comigo.",
+        "highlights": [
+          "Um agente planejador coordena o leitor de feeds, o precificador e o mensageiro",
+          "Modelo aberto ajustado servido no Modal, mais RAG sobre um catálogo de produtos",
+          "Alertas por e-mail quando aparece algo que vale a pena"
+        ],
+        "metrics": [],
+        "tags": [ "Agentes", "Tool calling", "QLoRA", "Modal", "RAG" ],
+        "links": []
       }
     ],
     // Card provisório depois dos itens. Não é um projeto: sem nome de projeto. Remova a chave para esconder.
     "next": {
-      "tag": "Próximo",
-      "title": "Primeiro projeto de IA: *em breve.*",
-      "text": "Estou construindo em público. Acompanhe o processo no LinkedIn.",
+      "tag": "Acompanhe",
+      "title": "Feito em público, *semana a semana.*",
+      "text": "Novos projetos entram aqui conforme ficam prontos. O andamento sai primeiro no LinkedIn.",
       "linkText": "Acompanhar no LinkedIn"
     }
   },
@@ -148,19 +212,23 @@
   },
   "about": {
     "metaTitle": "Sobre · Mateus Ceccagno",
-    "description": "Mateus Prado Ceccagno: AI Engineer, em tecnologia desde 2020. Banco e construção civil, .NET moderno e Azure, base em legado Microsoft.",
+    "description": "Mateus Prado Ceccagno: AI Engineer que constrói apps com LLM, RAG e agentes. Em tecnologia desde 2020, .NET moderno e Azure, base em legado Microsoft.",
     "title": "Oi, eu sou o *Mateus.*",
-    "lead": "**AI Engineer** em .NET moderno e Azure.",
+    "lead": "**AI Engineer**: apps com LLM, RAG e agentes, sobre .NET moderno e Azure.",
     "portraitAlt": "Retrato ilustrado do Mateus, de blazer azul-marinho e camiseta branca",
     "paragraphs": [
       "Sou Mateus Prado Ceccagno. Trabalho com tecnologia **desde 2020**, principalmente em sistemas em que precisão é requisito do negócio.",
-      "Hoje eu construo com IA. Uso para ler e escrever código mais rápido. As decisões, a validação e os testes são meus.",
+      "Hoje eu construo com IA: apps com LLM, pipelines de RAG, agentes com tool calling e modelos ajustados por fine-tuning. Também uso IA para ler e escrever código mais rápido. As decisões, a validação e os testes são meus.",
       "Também tenho experiência com sistemas legados de grande porte no setor público (VB6, ASP, VB.NET, SQL Server).",
       "*Prace* vem dos meus sobrenomes, **Pra**do **Ce**ccagno."
     ],
     "stackTag": "Stack",
-    "stackTitle": ".NET moderno, *com raízes no legado.*",
+    "stackTitle": "LLMs em cima, *.NET no centro.*",
     "stack": [
+      {
+        "name": "Engenharia de IA",
+        "items": [ "Python", "APIs da OpenAI, Anthropic e Gemini", "LiteLLM", "LangChain", "RAG", "Embeddings", "Chroma", "Hugging Face Transformers", "LoRA / QLoRA", "Agentes", "Tool calling", "Gradio", "Ollama", "Modal", "Evals" ]
+      },
       {
         "name": ".NET moderno e nuvem",
         "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "Docker", "CI/CD", "GitHub Actions", "Azure Container Apps", "Bicep" ]
@@ -179,6 +247,7 @@
     "how": [
       "Entender o sistema antes de mudar.",
       "Nada vai para produção sem teste.",
+      "Sem avaliação, não vai para produção. Um modelo vale o que as medições dele mostram.",
       "A IA me acelera. Não decide por mim."
     ]
   },
@@ -242,7 +311,7 @@
     ]
   },
   "footer": {
-    "tagline": "AI Engineer · .NET · Azure.",
+    "tagline": "AI Engineer · LLMs · .NET · Azure.",
     "location": "Porto Alegre, Brasil · UTC−3"
   }
 }

@@ -22,22 +22,23 @@
   },
   "home": {
     "title": "Mateus Ceccagno · AI Engineer · .NET",
-    "description": "Mateus Prado Ceccagno, AI Engineer. Builds with AI on modern .NET and Azure, with a background in legacy Microsoft systems.",
+    "description": "Mateus Prado Ceccagno, AI Engineer. Builds LLM apps, RAG pipelines and agents with Python and modern .NET, with a background in legacy Microsoft systems.",
     "eyebrow": "Mateus Prado Ceccagno",
     "openToRoles": "Open to AI engineering roles",
     "headline": "AI Engineer. *Built on .NET.*",
-    "lead": "I build with AI on modern **.NET** and **Azure**, with a background in legacy Microsoft systems, from VB6 to WebForms.",
+    "lead": "I build **LLM apps, RAG and agents** with Python and modern **.NET**, on a background of legacy Microsoft systems, from VB6 to WebForms.",
     "ctaPrimary": "See projects",
     "ctaSecondary": "Get in touch",
     // The order matters: AI first, legacy last.
     "edge": {
       "tag": "What I bring",
-      "title": "AI, modern .NET, *and the legacy underneath.*",
+      "title": "LLMs, modern .NET, *and the legacy underneath.*",
       "items": [
         {
           "icon": "spark",
-          "title": "AI in the loop",
-          "text": "AI tools speed up how I read and write code. Decisions, validation and tests stay with me."
+          "title": "LLM engineering",
+          "text": "From prompt to agent, measured before it ships.",
+          "chips": [ "OpenAI · Anthropic · Gemini", "RAG", "Embeddings", "Vector DBs", "Tool calling", "Agents", "LoRA / QLoRA", "Hugging Face", "Evals" ]
         },
         {
           "icon": "stack",
@@ -72,11 +73,12 @@
     "metaTitle": "Projects · Mateus Ceccagno",
     "description": "Projects by Mateus Prado Ceccagno, AI Engineer: this site on Azure, and AI engineering projects built in public.",
     "title": "Things I *build.*",
-    "intro": "Real artifacts, open code. AI engineering projects land here as they ship.",
+    "intro": "Real artifacts, open code. AI engineering projects are built in public and land here as they ship.",
     "statusLabels": {
       "live": "Live",
       "open": "Open source",
-      "wip": "In progress"
+      "wip": "In progress",
+      "soon": "Coming soon"
     },
     "items": [
       {
@@ -105,13 +107,75 @@
           { "text": "View on GitHub", "url": "https://github.com/teo-prace/prace", "kind": "repo" },
           { "text": "Open site", "url": "https://prace.dev", "kind": "site" }
         ]
+      },
+      {
+        "slug": "llm-engineering-lab",
+        "featured": false,
+        "status": "wip",
+        "title": "LLM Engineering Lab",
+        "tagline": "Eight hands-on LLM projects, from a first API call to autonomous agents. Built in public, one week at a time.",
+        "note": "The repo goes public as the first week ships.",
+        "highlights": [
+          "Frontier and open-source models side by side: OpenAI, Anthropic, Gemini, Ollama",
+          "Tool-calling assistants with Gradio UIs: text, voice and images",
+          "RAG with chunking, embeddings and retrieval evals (Recall@K, MRR)",
+          "Fine-tuning: a frontier model and QLoRA on an open model"
+        ],
+        "metrics": [],
+        "tags": [ "Python", "LiteLLM", "LangChain", "Gradio", "Hugging Face", "Chroma", "QLoRA" ],
+        "links": []
+      },
+      {
+        "slug": "legacy-to-csharp-benchmark",
+        "featured": false,
+        "status": "soon",
+        "title": "Legacy to C#, by LLM",
+        "tagline": "Which model modernizes legacy Microsoft code best? A benchmark from VB to modern C#, checked by tests.",
+        "highlights": [
+          "The same legacy snippets, several frontier and open models",
+          "Generated C# compiled and run with dotnet, outputs checked by tests",
+          "Leaderboard on correctness and speed"
+        ],
+        "metrics": [],
+        "tags": [ "C#", ".NET", "VB.NET", "Code generation", "Benchmark" ],
+        "links": []
+      },
+      {
+        "slug": "migration-playbook-rag",
+        "featured": false,
+        "status": "soon",
+        "title": "Migration Playbook RAG",
+        "tagline": "Ask a .NET migration playbook anything. Answers with sources, and a score for every answer.",
+        "highlights": [
+          "Chunking and embeddings in a vector store",
+          "Retrieval measured with Recall@K and MRR on a custom test set",
+          "LLM-as-a-judge for answer quality"
+        ],
+        "metrics": [],
+        "tags": [ "RAG", "Embeddings", "Chroma", "Evals" ],
+        "links": []
+      },
+      {
+        "slug": "autonomous-agents",
+        "featured": false,
+        "status": "soon",
+        "title": "Autonomous agents",
+        "tagline": "A team of agents that scans feeds, prices deals with a fine-tuned model and flags AI engineering roles that fit.",
+        "highlights": [
+          "A planning agent coordinates the scanner, the pricer and the messenger",
+          "Fine-tuned open model served on Modal, plus RAG over a product catalog",
+          "Email alerts when something worth a look shows up"
+        ],
+        "metrics": [],
+        "tags": [ "Agents", "Tool calling", "QLoRA", "Modal", "RAG" ],
+        "links": []
       }
     ],
     // Placeholder card after the items. Not a project: no project name. Remove the key to hide it.
     "next": {
-      "tag": "Next",
-      "title": "First AI project: *coming soon.*",
-      "text": "I'm building it in public. Follow the process on LinkedIn.",
+      "tag": "Follow along",
+      "title": "Built in public, *week by week.*",
+      "text": "New projects land here as they ship. Progress goes out on LinkedIn first.",
       "linkText": "Follow on LinkedIn"
     }
   },
@@ -147,19 +211,23 @@
   },
   "about": {
     "metaTitle": "About · Mateus Ceccagno",
-    "description": "Mateus Prado Ceccagno: AI Engineer, in tech since 2020. Banking and construction tech, modern .NET and Azure, legacy Microsoft background.",
+    "description": "Mateus Prado Ceccagno: AI Engineer building LLM apps, RAG and agents. In tech since 2020, modern .NET and Azure, legacy Microsoft background.",
     "title": "Hi, I'm *Mateus.*",
-    "lead": "**AI Engineer** on modern .NET and Azure.",
+    "lead": "**AI Engineer**: LLM apps, RAG and agents, on modern .NET and Azure.",
     "portraitAlt": "Illustrated portrait of Mateus in a navy blazer and white T-shirt",
     "paragraphs": [
       "I'm Mateus Prado Ceccagno. I've worked in tech **since 2020**, mostly on systems where accuracy is a business requirement.",
-      "Today I build with AI. I use it to read and write code faster. The decisions, the validation and the tests are mine.",
+      "Today I build with AI: LLM apps, RAG pipelines, tool-calling agents and fine-tuned models. I also use AI to read and write code faster. The decisions, the validation and the tests are mine.",
       "I also have experience with large public-sector legacy systems (VB6, ASP, VB.NET, SQL Server).",
       "*Prace* comes from my last names, **Pra**do **Ce**ccagno."
     ],
     "stackTag": "Stack",
-    "stackTitle": "Modern .NET, *with roots in legacy.*",
+    "stackTitle": "LLMs on top, *.NET at the core.*",
     "stack": [
+      {
+        "name": "AI engineering",
+        "items": [ "Python", "OpenAI, Anthropic and Gemini APIs", "LiteLLM", "LangChain", "RAG", "Embeddings", "Chroma", "Hugging Face Transformers", "LoRA / QLoRA", "Agents", "Tool calling", "Gradio", "Ollama", "Modal", "Evals" ]
+      },
       {
         "name": "Modern .NET and cloud",
         "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "Docker", "CI/CD", "GitHub Actions", "Azure Container Apps", "Bicep" ]
@@ -178,6 +246,7 @@
     "how": [
       "Understand the system before changing it.",
       "Nothing ships without a test.",
+      "No eval, no ship. A model is only as good as its measurements.",
       "AI speeds me up. It doesn't decide for me."
     ]
   },
@@ -241,7 +310,7 @@
     ]
   },
   "footer": {
-    "tagline": "AI Engineer · .NET · Azure.",
+    "tagline": "AI Engineer · LLMs · .NET · Azure.",
     "location": "Porto Alegre, Brazil · UTC−3"
   }
 }
