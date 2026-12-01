@@ -1,14 +1,28 @@
-@* Card de um projeto (site.json → projects.items). Links externos abrem em outra aba. *@
-<article class="cell project-card" id="@Item.Slug">
-    <header class="project-head">
-        <h3 class="project-title">@Item.Title</h3>
-        <span class="status-chip status-@Item.Status"><span class="status-dot" aria-hidden="true"></span>@Labels.For(Item.Status)</span>
-    </header>
+@* Bloco de um projeto (site.json → projects.items). Links externos abrem em outra aba. *@
+<article class="tile project-card" id="@Item.Slug">
+    <div class="project-top">
+        <h3 class="project-name">@Item.Title</h3>
+        <span class="status status-@Item.Status"><span class="dot" aria-hidden="true"></span>@Labels.For(Item.Status)</span>
+    </div>
     <p class="project-tagline">@Rich.Render(Item.Tagline)</p>
+
+    @if (Item.Pipeline is { Steps.Count: > 0 } pipeline)
+    {
+        <ol class="pipeline" aria-label="@pipeline.Label" style="--steps: @pipeline.Steps.Count">
+            @foreach (var step in pipeline.Steps)
+            {
+                <li class="pipeline-step"><b>@step</b><span class="flow" aria-hidden="true"></span></li>
+            }
+            @if (!string.IsNullOrEmpty(pipeline.OnFail) && !string.IsNullOrEmpty(pipeline.OnFailLabel))
+            {
+                <li class="pipeline-fallback"><span class="mono">@pipeline.OnFailLabel</span><b><span aria-hidden="true">↶ </span>@pipeline.OnFail</b></li>
+            }
+        </ol>
+    }
 
     @if (Item.Highlights.Count > 0)
     {
-        <ul class="ticks project-highlights">
+        <ul class="highlights">
             @foreach (var line in Item.Highlights.Take(4))
             {
                 <li>@line</li>
@@ -18,10 +32,10 @@
 
     @if (Item.Metrics.Count > 0)
     {
-        <dl class="project-metrics">
+        <dl class="metrics">
             @foreach (var metric in Item.Metrics.Take(4))
             {
-                <div><dt>@metric.Label</dt><dd>@metric.Value</dd></div>
+                <div><dt class="mono">@metric.Label</dt><dd>@metric.Value</dd></div>
             }
         </dl>
     }
@@ -33,7 +47,7 @@
 
     @if (Item.Tags.Count > 0)
     {
-        <ul class="chips project-tags">
+        <ul class="chips">
             @foreach (var tag in Item.Tags)
             {
                 <li>@tag</li>
@@ -41,21 +55,21 @@
         </ul>
     }
 
-    @if (!string.IsNullOrEmpty(Item.Note))
-    {
-        <p class="project-note">@Rich.Render(Item.Note)</p>
-    }
-
     @if (Item.Links.Count > 0)
     {
-        <div class="actions project-links">
+        <div class="tile-foot">
             @for (var i = 0; i < Item.Links.Count; i++)
             {
                 var link = Item.Links[i];
-                <a class="btn @(i == 0 ? "btn-light" : "btn-gray")" href="@link.Url" data-kind="@link.Kind"
-                   rel="@(link.IsExternal ? "noopener" : null)" target="@(link.IsExternal ? "_blank" : null)">@link.Text →</a>
+                <a class="btn btn-sm @(i == 0 ? "btn-solid" : null)" href="@link.Url" data-kind="@link.Kind"
+                   rel="@(link.IsExternal ? "noopener" : null)" target="@(link.IsExternal ? "_blank" : null)">@link.Text <span class="arr" aria-hidden="true">@(link.IsExternal ? "↗" : "→")</span></a>
             }
         </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Item.Note))
+    {
+        <p class="tile-note">@Rich.Render(Item.Note)</p>
     }
 </article>
 

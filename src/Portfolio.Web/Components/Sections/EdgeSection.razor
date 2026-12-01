@@ -1,25 +1,50 @@
-@* O que eu trago: IA primeiro, legado por último (a ordem vem do site.json → home.edge). *@
+@*
+    O que eu trago: retrato + os três diferenciais de home.edge (IA primeiro, legado por último).
+    A grade posiciona os blocos pela ordem (edge-item-1, -2, -3); itens com "chips" mostram as tecnologias.
+*@
 @{
     var edge = C.Home.Edge;
 }
 
-<section class="sec edge">
+<section class="sec edge" aria-labelledby="edge-title">
     <div class="wrap">
-        <div class="sec-head">
-            <p class="sec-tag">@edge.Tag</p>
-            <h2 class="title">@Rich.Render(edge.Title)</h2>
-        </div>
-        <ol class="cell-grid edge-list">
+        <SectionHead Id="edge-title" Tag="@edge.Tag" Title="@edge.Title" />
+        <div class="bento bento-edge">
+            <figure class="tile tile-portrait">
+                <Portrait Alt="@C.About.PortraitAlt" Eager="true" Sizes="(max-width: 760px) 100vw, (max-width: 1020px) 50vw, 300px" />
+                <figcaption class="tile-caption">
+                    <span class="mono">@C.Brand.LogoSubtitle</span>
+                    <b>@C.Home.Eyebrow</b>
+                </figcaption>
+            </figure>
+
             @for (var i = 0; i < edge.Items.Count; i++)
             {
                 var item = edge.Items[i];
-                <li class="cell">
-                    <span class="num">@((i + 1).ToString("00"))</span>
+                <article class="tile edge-item edge-item-@(i + 1)">
+                    @if (i == 1)
+                    {
+                        <Icon Name="stack" />
+                    }
+                    <p class="mono">@((i + 1).ToString("00"))</p>
                     <h3>@item.Title</h3>
-                    <p>@item.Text</p>
-                </li>
+                    @if (item.Chips.Count > 0)
+                    {
+                        <ul class="chips">
+                            @foreach (var chip in item.Chips)
+                            {
+                                <li>@chip</li>
+                            }
+                        </ul>
+                        <p class="tile-note">@item.Text</p>
+                    }
+                    else
+                    {
+                        <p>@item.Text</p>
+                    }
+                </article>
             }
-        </ol>
+        </div>
     </div>
 </section>
 

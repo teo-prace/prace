@@ -1,19 +1,19 @@
-@* Topo das páginas internas. Com Aside, vira duas colunas (texto à esquerda, imagem à direita). *@
-<section class="sec hero hero-page @(Aside is null ? "" : "hero-has-aside")">
-    <div class="wrap @(Aside is null ? "" : "hero-split")">
-        <div>
-            <p class="breadcrumb"><a href="/@Lang">@Home</a> / @Crumb</p>
+@* Topo das páginas internas. Com Aside, vira duas colunas (texto à esquerda, bloco à direita). *@
+<section class="page-hero @(Aside is null ? "" : "page-hero-has-aside")">
+    <div class="wrap @(Aside is null ? "" : "page-hero-split")">
+        <div class="page-hero-copy">
+            <p class="mono breadcrumb reveal"><a href="/@Lang">@Home</a> <span aria-hidden="true">/</span> @Crumb</p>
             @BeforeTitle
-            <h1 class="display">@Rich.Render(Title)</h1>
+            <h1 class="display display-md reveal d1">@Rich.Render(Title)</h1>
             @if (!string.IsNullOrEmpty(Lead))
             {
-                <p class="lead">@Rich.Render(Lead)</p>
+                <p class="lead reveal d2">@Rich.Render(Lead)</p>
             }
             @ChildContent
         </div>
         @if (Aside is not null)
         {
-            <div class="hero-aside">@Aside</div>
+            <div class="page-hero-aside reveal d2">@Aside</div>
         }
     </div>
 </section>

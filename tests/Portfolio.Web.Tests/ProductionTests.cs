@@ -104,22 +104,39 @@ public class ProductionTests
         var html = await Page(Client(), url);
 
         Assert.Contains("id=\"prace-dev\"", html);
-        Assert.Contains("class=\"status-chip status-live\"", html);
+        Assert.Contains("class=\"status status-live\"", html);
         Assert.Contains("href=\"https://github.com/teo-prace/prace\"", html);
         Assert.Matches("href=\"https://github.com/teo-prace/prace\"[^>]*rel=\"noopener\"[^>]*target=\"_blank\"", html);
-        Assert.Contains("class=\"cell project-next\"", html);
+        Assert.Contains("class=\"tile tile-dashed project-next\"", html);
+
+        // Faixa de etapas (projects.items[].pipeline), com o rollback separado.
+        Assert.Contains("class=\"pipeline\"", html);
+        Assert.Equal(4, Regex.Matches(html, "class=\"pipeline-step\"").Count);
+        Assert.Contains("class=\"pipeline-fallback\"", html);
+        Assert.Contains("Rollback", html);
+    }
+
+    // O bloco ".NET moderno e Azure" lista a versão em que o site roda.
+    [Theory]
+    [InlineData("/en")]
+    [InlineData("/pt")]
+    public async Task Home_edge_lists_the_dotnet_version_this_site_runs_on(string url)
+    {
+        var html = await Page(Client(), url);
+        Assert.Contains("<li>.NET 11</li>", html);
+        Assert.DoesNotContain(".NET 10", html);
     }
 
     [Fact]
     public async Task Open_to_roles_follows_the_feature_switch()
     {
         var on = Client();
-        Assert.Contains("class=\"open-to-roles\"", await Page(on, "/en"));
-        Assert.Contains("class=\"open-to-roles\"", await Page(on, "/pt/contact"));
+        Assert.Contains("pill open-to-roles", await Page(on, "/en"));
+        Assert.Contains("pill open-to-roles", await Page(on, "/pt/contact"));
 
         var off = Client(("Features:OpenToRoles", "false"));
-        Assert.DoesNotContain("class=\"open-to-roles\"", await Page(off, "/en"));
-        Assert.DoesNotContain("class=\"open-to-roles\"", await Page(off, "/pt/contact"));
+        Assert.DoesNotContain("pill open-to-roles", await Page(off, "/en"));
+        Assert.DoesNotContain("pill open-to-roles", await Page(off, "/pt/contact"));
     }
 
     [Fact]

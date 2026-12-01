@@ -1,0 +1,19 @@
+@* Cabeçalho de seção: rótulo mono, título (aceita *itálico*) e, opcional, um link à direita. *@
+<div class="sec-head">
+    <div>
+        <p class="mono sec-label">@Tag</p>
+        <h2 class="title" id="@Id">@Rich.Render(Title)</h2>
+    </div>
+    @if (!string.IsNullOrEmpty(LinkHref) && !string.IsNullOrEmpty(LinkText))
+    {
+        <a class="link" href="@LinkHref">@LinkText <span class="arr" aria-hidden="true">→</span></a>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Tag { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? LinkHref { get; set; }
+    [Parameter] public string? LinkText { get; set; }
+}

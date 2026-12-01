@@ -8,13 +8,11 @@
 
 @if (latest.Count > 0)
 {
-    <section class="sec">
+    <section class="sec latest-articles">
         <div class="wrap">
-            <div class="sec-head">
-                <p class="sec-tag">@C.Home.LatestArticlesTag</p>
-                <h2 class="title">@Rich.Render(C.Home.LatestArticlesTitle)</h2>
-            </div>
-            <div class="cell-grid">
+            <SectionHead Tag="@C.Home.LatestArticlesTag" Title="@C.Home.LatestArticlesTitle"
+                         LinkHref="@($"/{Lang}/articles")" LinkText="@C.Articles.BackToList" />
+            <div class="bento bento-3">
                 @foreach (var article in latest)
                 {
                     <ArticleCard Lang="@Lang" Article="article" C="C" />

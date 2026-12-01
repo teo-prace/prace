@@ -1,14 +1,14 @@
-<a class="cell cell-link" href="/@Lang/articles/@Article.Slug">
-    <span class="num">
+<a class="tile tile-link article-card" href="/@Lang/articles/@Article.Slug">
+    <p class="mono article-card-meta">
         <time datetime="@Article.Date.ToString("yyyy-MM-dd")">@FormatDate(Article.Date, Lang)</time>
         @if (Article.Draft)
         {
             <span class="badge">@C.Articles.Draft</span>
         }
-    </span>
+    </p>
     <h3>@Article.Title</h3>
     <p>@Article.Summary</p>
-    <span class="cell-more mono-label">@C.Articles.ReadMore →</span>
+    <span class="link tile-foot">@C.Articles.ReadMore <span class="arr" aria-hidden="true">→</span></span>
 </a>
 
 @code {

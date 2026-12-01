@@ -1,17 +1,14 @@
-@* Topo da Home: quem, o quê e disponibilidade à esquerda; retrato à direita (abaixo dos botões no celular). *@
-<section class="sec hero hero-home">
-    <div class="wrap hero-split">
-        <div class="hero-copy">
-            <p class="breadcrumb hero-eyebrow">@C.Home.Eyebrow</p>
-            <OpenToRoles Text="@C.Home.OpenToRoles" />
-            <h1 class="display">@Rich.Render(C.Home.Headline)</h1>
-            <p class="lead">@Rich.Render(C.Home.Lead)</p>
-            <div class="actions">
-                <a class="btn btn-light btn-lg" href="/@Lang/projects">@C.Home.CtaPrimary</a>
-                <a class="btn btn-gray btn-lg" href="/@Lang/contact">@C.Home.CtaSecondary</a>
-            </div>
+@* Topo da Home, centralizado: disponibilidade, nome, título, resumo e as duas ações. *@
+<section class="hero hero-center">
+    <div class="wrap">
+        <OpenToRoles Text="@C.Home.OpenToRoles" Class="reveal" />
+        <p class="mono hero-eyebrow reveal d1">@C.Home.Eyebrow</p>
+        <h1 class="display reveal d2">@Rich.Render(C.Home.Headline)</h1>
+        <p class="lead reveal d3">@Rich.Render(C.Home.Lead)</p>
+        <div class="actions actions-center reveal d4">
+            <a class="btn btn-solid btn-lg" href="/@Lang/projects">@C.Home.CtaPrimary <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-lg" href="/@Lang/contact">@C.Home.CtaSecondary</a>
         </div>
-        <div class="hero-aside"><Portrait Alt="@C.About.PortraitAlt" Eager="true" /></div>
     </div>
 </section>
 

@@ -1,38 +1,37 @@
 @*
     Experiência profissional (site.json → experience).
-    Home (Compact): organização, setor e resumo, com link para o Sobre. Sobre: papel, detalhe e tags.
+    Home (Compact): resumo, com link para o Sobre. Sobre: detalhe e tags.
 *@
 @{
     var experience = C.Experience;
 }
 
-<section class="sec experience">
-    <div class="wrap split">
-        <div class="split-intro">
-            <p class="sec-tag">@experience.Tag</p>
-            <h2 class="title">@Rich.Render(experience.Title)</h2>
-            @if (Compact)
-            {
-                <a class="btn btn-ghost" href="/@Lang/about">@experience.More →</a>
-            }
-        </div>
-        <ol class="stack-list experience-list">
+<section class="sec experience" aria-labelledby="experience-title">
+    <div class="wrap">
+        <SectionHead Id="experience-title" Tag="@experience.Tag" Title="@experience.Title"
+                     LinkHref="@(Compact ? $"/{Lang}/about" : null)" LinkText="@experience.More" />
+        <div class="bento bento-2">
             @foreach (var item in experience.Items)
             {
-                <li class="stack-card experience-item">
-                    <span class="num">@item.Sector</span>
+                <article class="tile experience-item">
+                    <div class="exp-org">
+                        <Icon Name="@item.Icon" />
+                        <div>
+                            <h3>@item.Org</h3>
+                            <p class="mono">@item.Sector</p>
+                        </div>
+                    </div>
+                    <p class="exp-role">@item.Role</p>
                     @if (Compact)
                     {
-                        <h3>@item.Org</h3>
                         <p>@Rich.Render(item.Short)</p>
                     }
                     else
                     {
-                        <h3>@item.Org <span class="experience-role">· @item.Role</span></h3>
                         <p>@Rich.Render(item.Detail)</p>
                         @if (item.Tags.Count > 0)
                         {
-                            <ul class="chips experience-tags">
+                            <ul class="chips tile-foot">
                                 @foreach (var tag in item.Tags)
                                 {
                                     <li>@tag</li>
@@ -40,9 +39,9 @@
                             </ul>
                         }
                     }
-                </li>
+                </article>
             }
-        </ol>
+        </div>
     </div>
 </section>
 

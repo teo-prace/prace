@@ -8,19 +8,19 @@
 
 <PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.Privacy" Title="@C.Privacy.Title" Lead="@C.Privacy.Lead" />
 
-<section class="sec">
+<section class="sec privacy">
     <div class="wrap">
-        <ol class="stack-list stack-wide">
+        <ol class="bento bento-2 plain-list">
             @for (var i = 0; i < C.Privacy.Sections.Count; i++)
             {
                 var s = C.Privacy.Sections[i];
-                <li class="stack-card">
-                    <span class="num">@((i + 1).ToString("00"))</span>
+                <li class="tile">
+                    <p class="mono">@((i + 1).ToString("00"))</p>
                     <h3>@s.Title</h3>
                     <p>@s.Text</p>
                 </li>
             }
         </ol>
-        <p class="mono-label privacy-updated">@C.Privacy.Updated</p>
+        <p class="mono privacy-updated">@C.Privacy.Updated</p>
     </div>
 </section>

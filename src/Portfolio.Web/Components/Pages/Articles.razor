@@ -14,11 +14,11 @@
     <div class="wrap">
         @if (items.Count == 0)
         {
-            <p class="body-text">@C.Articles.Empty</p>
+            <div class="tile tile-dashed"><p>@C.Articles.Empty</p></div>
         }
         else
         {
-            <div class="cell-grid">
+            <div class="bento bento-3">
                 @foreach (var article in items)
                 {
                     <ArticleCard Lang="@Lang" Article="article" C="C" />

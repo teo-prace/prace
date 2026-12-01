@@ -7,54 +7,56 @@
 </HeadContent>
 
 <PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.About" Title="@C.About.Title" Lead="@C.About.Lead">
-    <Aside><Portrait Alt="@C.About.PortraitAlt" Eager="true" /></Aside>
+    <Aside>
+        <figure class="tile tile-portrait tile-portrait-aside">
+            <Portrait Alt="@C.About.PortraitAlt" Eager="true" Sizes="(max-width: 760px) 100vw, 360px" />
+        </figure>
+    </Aside>
 </PageHero>
 
 <section class="sec about-bio">
-    <div class="wrap prose">
-        @foreach (var paragraph in C.About.Paragraphs)
-        {
-            <p>@Rich.Render(paragraph)</p>
-        }
+    <div class="wrap">
+        <div class="tile tile-prose">
+            <div class="prose">
+                @foreach (var paragraph in C.About.Paragraphs)
+                {
+                    <p>@Rich.Render(paragraph)</p>
+                }
+            </div>
+        </div>
     </div>
 </section>
 
 <ExperienceSection Lang="@Lang" C="C" />
 
-<section class="sec about-stack">
+<section class="sec about-stack" aria-labelledby="stack-title">
     <div class="wrap">
-        <div class="sec-head">
-            <p class="sec-tag">@C.About.StackTag</p>
-            <h2 class="title">@Rich.Render(C.About.StackTitle)</h2>
-        </div>
-        <div class="cell-grid">
+        <SectionHead Id="stack-title" Tag="@C.About.StackTag" Title="@C.About.StackTitle" />
+        <div class="bento bento-3">
             @foreach (var group in C.About.Stack)
             {
-                <div class="cell">
-                    <span class="num">@group.Name</span>
+                <article class="tile stack-group">
+                    <p class="mono">@group.Name</p>
                     <ul class="chips">
                         @foreach (var item in group.Items)
                         {
                             <li>@item</li>
                         }
                     </ul>
-                </div>
+                </article>
             }
         </div>
     </div>
 </section>
 
-<section class="sec about-principles">
+<section class="sec about-principles" aria-labelledby="principles-title">
     <div class="wrap">
-        <div class="sec-head">
-            <p class="sec-tag">@C.About.HowTag</p>
-            <h2 class="title">@Rich.Render(C.About.HowTitle)</h2>
-        </div>
-        <ol class="stack-list stack-wide">
+        <SectionHead Id="principles-title" Tag="@C.About.HowTag" Title="@C.About.HowTitle" />
+        <ol class="bento bento-3 plain-list">
             @for (var i = 0; i < C.About.How.Count; i++)
             {
-                <li class="stack-card compact">
-                    <span class="num">@((i + 1).ToString("00"))</span>
+                <li class="tile principle">
+                    <p class="mono">@((i + 1).ToString("00"))</p>
                     <h3>@C.About.How[i]</h3>
                 </li>
             }

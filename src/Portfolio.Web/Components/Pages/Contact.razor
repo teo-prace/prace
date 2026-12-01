@@ -20,9 +20,9 @@
     <BeforeTitle><OpenToRoles Text="@C.Home.OpenToRoles" /></BeforeTitle>
 </PageHero>
 
-<section class="sec">
-    <div class="wrap contact">
-    <div>
+<section class="sec contact-section">
+    <div class="wrap bento contact">
+    <div class="tile contact-form-tile">
     @if (sent)
     {
         <p class="notice success" role="status">@C.Contact.Success</p>
@@ -67,14 +67,14 @@
                 <label>Website <InputText @bind-Value="Form!.Website" tabindex="-1" autocomplete="off" /></label>
             </div>
 
-            <button type="submit" class="btn btn-solid btn-lg">@C.Contact.Send</button>
+            <button type="submit" class="btn btn-solid btn-lg">@C.Contact.Send <span class="arr" aria-hidden="true">→</span></button>
             <p class="form-note">@C.Contact.PrivacyNote <a href="/@Lang/privacy">@C.Nav.Privacy.ToLowerInvariant()</a>.</p>
         </EditForm>
     }
     </div>
 
-    <aside class="direct">
-        <span class="num">@C.Contact.DirectTitle</span>
+    <aside class="tile direct">
+        <p class="mono">@C.Contact.DirectTitle</p>
         <ul>
             @if (!string.IsNullOrEmpty(Site.Value.Email))
             {

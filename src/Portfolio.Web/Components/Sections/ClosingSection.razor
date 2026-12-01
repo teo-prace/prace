@@ -1,11 +1,19 @@
-@* Fechamento da Home e das páginas internas: convite para conversar. *@
-<section class="sec closing">
+@inject IOptions<SiteOptions> Site
+@* Fechamento da Home e das páginas internas: convite para conversar, num bloco de largura total. *@
+<section class="sec closing" aria-labelledby="closing-title">
     <div class="wrap">
-        <p class="sec-tag">@C.Home.ClosingTag</p>
-        <h2 class="title title-xl">@Rich.Render(C.Home.ClosingTitle)</h2>
-        <p class="lead">@C.Home.ClosingText</p>
-        <div class="actions">
-            <a class="btn btn-light btn-lg" href="/@Lang/contact">@C.Home.ClosingCta</a>
+        <div class="tile tile-contact">
+            <OpenToRoles Text="@C.Home.OpenToRoles" />
+            <p class="mono">@C.Home.ClosingTag</p>
+            <h2 class="title title-xl" id="closing-title">@Rich.Render(C.Home.ClosingTitle)</h2>
+            <p class="lead">@C.Home.ClosingText</p>
+            <div class="actions actions-center">
+                <a class="btn btn-solid" href="/@Lang/contact">@C.Home.ClosingCta <span class="arr" aria-hidden="true">→</span></a>
+                @if (!string.IsNullOrEmpty(Site.Value.Email))
+                {
+                    <a class="btn" href="mailto:@Site.Value.Email">@Site.Value.Email</a>
+                }
+            </div>
         </div>
     </div>
 </section>

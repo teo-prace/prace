@@ -10,12 +10,12 @@
         <meta name="description" content="@article.Summary" />
     </HeadContent>
 
-    <section class="sec hero hero-page">
+    <section class="page-hero article-hero">
         <div class="wrap narrow">
-            <p class="breadcrumb"><a href="/@Lang">@C.Nav.Home</a> / <a href="/@Lang/articles">@C.Nav.Articles</a></p>
+            <p class="mono breadcrumb"><a href="/@Lang">@C.Nav.Home</a> <span aria-hidden="true">/</span> <a href="/@Lang/articles">@C.Nav.Articles</a></p>
             <h1 class="display display-md">@article.Title</h1>
             <p class="lead">@article.Summary</p>
-            <p class="article-meta mono-label">
+            <p class="mono article-meta">
                 <time datetime="@article.Date.ToString("yyyy-MM-dd")">@ArticleCard.FormatDate(article.Date, Lang)</time>
                 @foreach (var tag in article.Tags)
                 {
@@ -29,12 +29,12 @@
         </div>
     </section>
 
-    <section class="sec">
+    <section class="sec article">
         <div class="wrap narrow">
             <div class="prose article-body">
                 @((MarkupString)article.Html)
             </div>
-            <p><a class="btn btn-ghost" href="/@Lang/articles">← @C.Articles.BackToList</a></p>
+            <p class="article-back"><a class="btn" href="/@Lang/articles"><span class="arr" aria-hidden="true">←</span> @C.Articles.BackToList</a></p>
         </div>
     </section>
 }

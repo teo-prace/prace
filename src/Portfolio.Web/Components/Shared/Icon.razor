@@ -1,0 +1,32 @@
+@* Ícones de traço simples (24x24). Nomes: bank | map-pin | stack. Nome desconhecido: não renderiza nada. *@
+@if (Paths.TryGetValue(Name ?? "", out var paths))
+{
+    <span class="icon-box @Class" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            @foreach (var d in paths)
+            {
+                if (d.StartsWith("circle:"))
+                {
+                    var c = d[7..].Split(',');
+                    <circle cx="@c[0]" cy="@c[1]" r="@c[2]" />
+                }
+                else
+                {
+                    <path d="@d" />
+                }
+            }
+        </svg>
+    </span>
+}
+
+@code {
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public string? Class { get; set; }
+
+    private static readonly Dictionary<string, string[]> Paths = new()
+    {
+        ["bank"] = ["M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"],
+        ["map-pin"] = ["M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z", "circle:12,9.5,2.5"],
+        ["stack"] = ["M12 3l8 4.5v9L12 21l-8-4.5v-9z", "M12 12l8-4.5M12 12v9M12 12L4 7.5"],
+    };
+}
