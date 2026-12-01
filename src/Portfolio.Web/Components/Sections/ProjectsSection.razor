@@ -4,7 +4,7 @@
     Na Home vem com título e link para /projects; na página /projects, só a grade (o título fica no topo).
 *@
 
-<section class="sec projects" aria-labelledby="@(ShowHeading ? "projects-title" : null)">
+<section class="sec band projects" aria-labelledby="@(ShowHeading ? "projects-title" : null)">
     <div class="wrap">
         @if (ShowHeading)
         {
@@ -14,13 +14,20 @@
         <div class="bento bento-work">
             @foreach (var item in C.Projects.Items)
             {
-                <ProjectCard Item="item" Labels="C.Projects.StatusLabels" />
+                <ProjectCard Item="item" Labels="C.Projects.StatusLabels" Level="@(ShowHeading ? 3 : 2)" />
             }
             @if (C.Projects.Next is { } next)
             {
                 <article class="tile tile-dashed project-next">
                     <p class="mono">@next.Tag</p>
-                    <h3>@Rich.Render(next.Title)</h3>
+                    @if (ShowHeading)
+                    {
+                        <h3>@Rich.Render(next.Title)</h3>
+                    }
+                    else
+                    {
+                        <h2>@Rich.Render(next.Title)</h2>
+                    }
                     <p>@next.Text</p>
                     @if (!string.IsNullOrEmpty(Site.Value.LinkedInUrl))
                     {

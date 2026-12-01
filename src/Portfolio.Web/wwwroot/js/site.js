@@ -14,13 +14,13 @@
         } catch (e) { }
     }
 
-    // Tema: o salvo (botão) vale; sem escolha, segue o sistema (prefers-color-scheme), com escuro como padrão.
-    var systemLight = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+    // Tema: o salvo (botão) vale; sem escolha, segue o sistema (prefers-color-scheme), com claro como padrão.
+    var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
     function effectiveTheme() {
         var attr = root.getAttribute("data-theme");
         if (attr === "light" || attr === "dark") return attr;
-        return systemLight && systemLight.matches ? "light" : "dark";
+        return systemDark && systemDark.matches ? "dark" : "light";
     }
 
     function applyTheme(theme) {
@@ -31,7 +31,7 @@
             btn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
         });
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", t === "light" ? "#F2F0EC" : "#0B0F12");
+        if (meta) meta.setAttribute("content", t === "light" ? "#FFFFFF" : "#0E1116");
     }
 
     function applyBrand() {
@@ -86,8 +86,8 @@
     applyAll();
 
     // Sem tema salvo, acompanha a troca de tema do sistema.
-    if (systemLight && systemLight.addEventListener) {
-        systemLight.addEventListener("change", function () { if (!saved("theme")) applyTheme(null); });
+    if (systemDark && systemDark.addEventListener) {
+        systemDark.addEventListener("change", function () { if (!saved("theme")) applyTheme(null); });
     }
 
     // A navegação do Blazor troca a página sem recarregar: reaplica as escolhas depois de cada troca.

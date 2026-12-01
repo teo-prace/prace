@@ -11,10 +11,12 @@
         <SectionHead Id="edge-title" Tag="@edge.Tag" Title="@edge.Title" />
         <div class="bento bento-edge">
             <figure class="tile tile-portrait">
-                <Portrait Alt="@C.About.PortraitAlt" Eager="true" Sizes="(max-width: 760px) 100vw, (max-width: 1020px) 50vw, 300px" />
-                <figcaption class="tile-caption">
-                    <span class="mono">@C.Brand.LogoSubtitle</span>
+                <div class="portrait-frame">
+                    <Portrait Alt="@C.About.PortraitAlt" Eager="true" Sizes="(max-width: 760px) 100vw, (max-width: 1020px) 50vw, 300px" />
+                </div>
+                <figcaption class="portrait-caption">
                     <b>@C.Home.Eyebrow</b>
+                    <span class="mono">@C.Brand.LogoSubtitle</span>
                 </figcaption>
             </figure>
 
@@ -22,11 +24,7 @@
             {
                 var item = edge.Items[i];
                 <article class="tile edge-item edge-item-@(i + 1)">
-                    @if (i == 1)
-                    {
-                        <Icon Name="stack" />
-                    }
-                    <p class="mono">@((i + 1).ToString("00"))</p>
+                    <Icon Name="@item.Icon" />
                     <h3>@item.Title</h3>
                     @if (item.Chips.Count > 0)
                     {

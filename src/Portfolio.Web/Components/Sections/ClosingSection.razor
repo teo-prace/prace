@@ -1,19 +1,17 @@
 @inject IOptions<SiteOptions> Site
-@* Fechamento da Home e das páginas internas: convite para conversar, num bloco de largura total. *@
+@* Fechamento da Home e das páginas internas: uma ideia só, centralizada, com o convite para conversar. *@
 <section class="sec closing" aria-labelledby="closing-title">
-    <div class="wrap">
-        <div class="tile tile-contact">
-            <OpenToRoles Text="@C.Home.OpenToRoles" />
-            <p class="mono">@C.Home.ClosingTag</p>
-            <h2 class="title title-xl" id="closing-title">@Rich.Render(C.Home.ClosingTitle)</h2>
-            <p class="lead">@C.Home.ClosingText</p>
-            <div class="actions actions-center">
-                <a class="btn btn-solid" href="/@Lang/contact">@C.Home.ClosingCta <span class="arr" aria-hidden="true">→</span></a>
-                @if (!string.IsNullOrEmpty(Site.Value.Email))
-                {
-                    <a class="btn" href="mailto:@Site.Value.Email">@Site.Value.Email</a>
-                }
-            </div>
+    <div class="wrap closing-inner">
+        <p class="mono sec-label">@C.Home.ClosingTag</p>
+        <OpenToRoles Text="@C.Home.OpenToRoles" />
+        <h2 class="title title-xl" id="closing-title">@Rich.Render(C.Home.ClosingTitle)</h2>
+        <p class="lead">@C.Home.ClosingText</p>
+        <div class="actions actions-center">
+            <a class="btn btn-solid btn-lg" href="/@Lang/contact">@C.Home.ClosingCta <span class="arr" aria-hidden="true">→</span></a>
+            @if (!string.IsNullOrEmpty(Site.Value.Email))
+            {
+                <a class="btn btn-lg" href="mailto:@Site.Value.Email">@Site.Value.Email</a>
+            }
         </div>
     </div>
 </section>
