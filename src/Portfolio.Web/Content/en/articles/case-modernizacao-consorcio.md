@@ -1,5 +1,5 @@
 ---
-title: Demo case: modernizing a consórcio system without stopping it
+title: Demo case: migrating a legacy consórcio system to .NET 10, one screen at a time
 summary: A complete legacy system, from VB6 to WebForms, moved to .NET 10 one screen at a time, with the old system running the whole time. The code is open.
 date: 2026-11-22
 tags: Case, WebForms, VB6, .NET 10, Blazor
@@ -99,7 +99,7 @@ is a configuration change: no deploy, no restart.
 | Bug in the new screen caught before it shipped | 1, a filter that returned 12 rows instead of 50, with no error |
 | Automated tests | 48 |
 
-## How I work
+## The approach
 
 Assessment, a plan in small steps, and migration with the system running. Every important decision is
 recorded with the evidence behind it. The repository has the whole path: the system as received, the
@@ -107,4 +107,4 @@ assessment, the experiments, the decisions and the new system.
 
 I use AI tools to read and write code faster. The decisions, the validation and the tests are mine.
 
-Have a system like this? [Let's talk](/en/contact).
+Questions about the approach? [Get in touch](/en/contact).

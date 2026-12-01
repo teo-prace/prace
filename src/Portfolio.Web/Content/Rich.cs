@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components;
 namespace Portfolio.Web.Content;
 
 // Formatação mínima para os textos do JSON:
-//   *texto*   → <em> (itálico serifado nos títulos)
+//   *texto*   → <em> (destaque na cor de acento, no fim dos títulos)
 //   **texto** → <strong>
 // O texto é codificado antes, então HTML digitado no JSON aparece como texto, não é executado.
 public static partial class Rich

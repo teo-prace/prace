@@ -1,0 +1,52 @@
+@*
+    Experiência profissional (site.json → experience).
+    Home (Compact): resumo, com link para o Sobre. Sobre: detalhe e tags.
+*@
+@{
+    var experience = C.Experience;
+}
+
+<section class="sec experience" aria-labelledby="experience-title">
+    <div class="wrap">
+        <SectionHead Id="experience-title" Tag="@experience.Tag" Title="@experience.Title"
+                     LinkHref="@(Compact ? $"/{Lang}/about" : null)" LinkText="@experience.More" />
+        <div class="bento bento-2">
+            @foreach (var item in experience.Items)
+            {
+                <article class="tile experience-item">
+                    <div class="exp-org">
+                        <Icon Name="@item.Icon" />
+                        <div>
+                            <h3>@item.Org</h3>
+                            <p class="mono">@item.Sector</p>
+                        </div>
+                    </div>
+                    <p class="exp-role">@item.Role</p>
+                    @if (Compact)
+                    {
+                        <p>@Rich.Render(item.Short)</p>
+                    }
+                    else
+                    {
+                        <p>@Rich.Render(item.Detail)</p>
+                        @if (item.Tags.Count > 0)
+                        {
+                            <ul class="chips tile-foot">
+                                @foreach (var tag in item.Tags)
+                                {
+                                    <li>@tag</li>
+                                }
+                            </ul>
+                        }
+                    }
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Lang { get; set; } = "";
+    [Parameter, EditorRequired] public SiteContent C { get; set; } = default!;
+    [Parameter] public bool Compact { get; set; }
+}

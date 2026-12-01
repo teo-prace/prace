@@ -1,20 +1,29 @@
-<a class="cell cell-link" href="/@Lang/articles/@Article.Slug">
-    <span class="num">
+<a class="tile tile-link article-card" href="/@Lang/articles/@Article.Slug">
+    <p class="mono article-card-meta">
         <time datetime="@Article.Date.ToString("yyyy-MM-dd")">@FormatDate(Article.Date, Lang)</time>
         @if (Article.Draft)
         {
             <span class="badge">@C.Articles.Draft</span>
         }
-    </span>
-    <h3>@Article.Title</h3>
+    </p>
+    @if (Level == 2)
+    {
+        <h2>@Article.Title</h2>
+    }
+    else
+    {
+        <h3>@Article.Title</h3>
+    }
     <p>@Article.Summary</p>
-    <span class="cell-more mono-label">@C.Articles.ReadMore →</span>
+    <span class="link tile-foot">@C.Articles.ReadMore <span class="arr" aria-hidden="true">→</span></span>
 </a>
 
 @code {
     [Parameter, EditorRequired] public string Lang { get; set; } = "";
     [Parameter, EditorRequired] public Article Article { get; set; } = default!;
     [Parameter, EditorRequired] public SiteContent C { get; set; } = default!;
+    // Nível do título: 2 na lista /articles (direto abaixo do h1), 3 na Home.
+    [Parameter] public int Level { get; set; } = 3;
 
     public static string FormatDate(DateOnly date, string lang) =>
         date.ToString(lang == "pt" ? "dd MMM yyyy" : "MMM dd, yyyy",

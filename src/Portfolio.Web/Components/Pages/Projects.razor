@@ -1,0 +1,15 @@
+@page "/{Lang}/projects"
+@inherits LocalizedPage
+
+@* O laboratório: tudo que está em projects.items (site.json), na ordem, e o card provisório. *@
+
+<PageTitle>@C.Projects.MetaTitle</PageTitle>
+<HeadContent>
+    <SeoLinks />
+    <meta name="description" content="@C.Projects.Description" />
+</HeadContent>
+
+<PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.Projects" Title="@C.Projects.Title" Lead="@C.Projects.Intro" />
+
+<ProjectsSection Lang="@Lang" C="C" />
+<ClosingSection Lang="@Lang" C="C" />

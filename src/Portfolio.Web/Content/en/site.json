@@ -1,265 +1,218 @@
 {
-  // DRAFT: review every text. Keep it in sync with ../pt/site.json (a test checks this).
-  // *text* = serif italic (title highlight) · **text** = bold
+  // Keep it in sync with ../pt/site.json (a test checks this). Never invent numbers, companies or testimonials.
+  // *text* = accent highlight (end of a title) · **text** = bold
+  "brand": {
+    "logoSubtitle": "AI ENGINEER · .NET"
+  },
   "nav": {
     "home": "Home",
-    "services": "Services",
-    "process": "How it works",
-    "cases": "Case studies",
+    "projects": "Projects",
     "articles": "Articles",
     "about": "About",
     "contact": "Contact",
     "privacy": "Privacy policy",
-    "ctaSecondary": "Case studies",
-    "ctaPrimary": "Let's talk",
+    "cta": "Get in touch",
     "switchLanguage": "PT",
     "themeToggle": "Toggle light/dark theme",
-    "menu": "Menu"
+    "menu": "Menu",
+    "mainAria": "Main",
+    "footerAria": "Footer",
+    "skipToContent": "Skip to content",
+    "homeAria": "Prace, home"
   },
   "home": {
-    "title": "Prace · Legacy Microsoft system modernization",
-    "description": "Modernizing legacy Microsoft systems: VB6, classic ASP, WebForms and .NET Framework to modern .NET, in phases, without stopping your operation.",
-    "breadcrumb": "Home / Legacy modernization",
-    "headline": "Modernize your legacy system *without stopping your operation.*",
-    "lead": "I move systems built on **VB6**, **classic ASP**, **WebForms** and **.NET Framework** to modern .NET, in small phases, while the current system keeps running. Experience with **mission-critical financial systems** in production, from MVP to decades-old legacy.",
-    "ctaPrimary": "Let's talk",
-    "ctaSecondary": "See how it works",
-    "audit": {
-      "title": "Legacy system · Assessment",
-      "counter": "6 risks",
-      "groups": [
-        {
-          "name": "Platform",
-          "rows": [
-            { "name": "VB6 and classic ASP", "detail": "Unsupported IDE", "value": "since 2008" },
-            { "name": "ASP.NET WebForms", "detail": "Not in modern .NET", "value": "No evolution" },
-            { "name": ".NET Framework 4.x", "detail": "Final version", "value": "Fixes only" }
-          ]
-        },
-        {
-          "name": "Operations",
-          "rows": [
-            { "name": "Manual deployment", "detail": "File copying", "value": "High risk" },
-            { "name": "No automated tests", "detail": "Manual checks", "value": "Fear of change" }
-          ]
-        },
-        {
-          "name": "Knowledge",
-          "rows": [
-            { "name": "Rules in code-behind", "detail": "Undocumented", "value": "Few people" }
-          ]
-        }
-      ],
-      "footer": [
-        "→ Modernize and fix all 6",
-        "Phased migration. The current system keeps running.",
-        "It starts with a system assessment."
-      ]
-    },
-    "changes": {
-      "tag": "What changes",
-      "title": "From *manual deployment* to an automated pipeline.",
-      "text": "It's not just a technology swap. The system becomes easier to maintain, ship and understand, and stops depending on the one or two people who know where to touch.",
+    "title": "Mateus Ceccagno · AI Engineer · .NET",
+    "description": "Mateus Prado Ceccagno, AI Engineer. Builds with AI on modern .NET and Azure, with a background in legacy Microsoft systems.",
+    "eyebrow": "Mateus Prado Ceccagno",
+    "openToRoles": "Open to AI engineering roles",
+    "headline": "AI Engineer. *Built on .NET.*",
+    "lead": "I build with AI on modern **.NET** and **Azure**, with a background in legacy Microsoft systems, from VB6 to WebForms.",
+    "ctaPrimary": "See projects",
+    "ctaSecondary": "Get in touch",
+    // The order matters: AI first, legacy last.
+    "edge": {
+      "tag": "What I bring",
+      "title": "AI, modern .NET, *and the legacy underneath.*",
       "items": [
         {
-          "from": "ASP.NET WebForms",
-          "to": "ASP.NET Core",
-          "text": "Pages migrated one by one, with business rules preserved and protected by tests."
+          "icon": "spark",
+          "title": "AI in the loop",
+          "text": "AI tools speed up how I read and write code. Decisions, validation and tests stay with me."
         },
         {
-          "from": "Manual deployment",
-          "to": "automated pipeline",
-          "text": "Build, tests and release on every change. No more \"copy the folder to the server\"."
+          "icon": "stack",
+          "title": "Modern .NET and Azure",
+          "text": "This site runs on it.",
+          "chips": [ ".NET 11", "ASP.NET Core", "Blazor", "Docker", "CI/CD", "Azure Container Apps", "Bicep" ]
         },
         {
-          "from": "Hand-configured server",
-          "to": "container",
-          "text": "Application packaged with Docker, ready to run in the cloud or in your data center."
-        },
-        {
-          "from": "\"Only one person knows\"",
-          "to": "documented rules",
-          "text": "Business rules discovered, documented and covered by tests that capture current behavior."
+          "icon": "archive",
+          "title": "Legacy background",
+          "text": "I can read the code nobody documented.",
+          "chips": [ "VB6", "Classic ASP", "WebForms", "VB.NET", "SQL Server" ]
         }
       ]
     },
-    "servicesTag": "Services",
-    "servicesTitle": "How I can *help.*",
-    "servicesText": "Remote, fixed-scope projects.",
-    "process": {
-      "tag": "How it works",
-      "title": "Three steps, *no surprises.*",
-      "items": [
-        {
-          "title": "Assessment",
-          "text": "A review of the system, its dependencies, risks and business rules. You get a report with the plan."
-        },
-        {
-          "title": "Phased plan",
-          "text": "The migration is split into small parts, prioritized by risk and business value."
-        },
-        {
-          "title": "Migration while it runs",
-          "text": "Each part ships to production with tests, alongside the old system, until it can be switched off."
-        }
-      ]
-    },
-    "featuredCaseTag": "Featured case study",
-    "featuredCaseTitle": "A whole legacy system, migrated *without downtime.*",
-    "allCases": "See all case studies",
+    "projectsTag": "Projects",
+    "projectsTitle": "Built *in public.*",
+    "allProjects": "All projects",
+    // Used only when Features:HomeArticles is on.
     "latestArticlesTag": "Articles",
-    "latestArticlesTitle": "Latest *articles.*",
+    "latestArticlesTitle": "Notes from *the work.*",
     "closingTag": "Contact",
-    "closingTitle": "Got a system *nobody wants to touch?*",
-    "closingText": "Tell me about it. I'll reply with an initial analysis and possible next steps."
+    "closingTitle": "Hiring for AI engineering? *Let's talk.*",
+    "closingText": "Email, LinkedIn or the form. Whatever is easiest for you.",
+    "closingCta": "Get in touch"
   },
-  "services": {
-    "title": "Services for *mission-critical systems.*",
-    "intro": "Remote, fixed-scope projects for private companies running legacy Microsoft systems: banks and fintechs, manufacturing, retail and services.",
+  "projects": {
+    // To add a project: append one object to "items" here AND in ../pt/site.json (same position,
+    // same slug/status/featured/links/metrics count). No code change needed.
+    // Optional keys ("note", "aiNote", "pipeline", "next") must exist in both languages or in neither.
+    // Metrics: real, public numbers only.
+    "metaTitle": "Projects · Mateus Ceccagno",
+    "description": "Projects by Mateus Prado Ceccagno, AI Engineer: this site on Azure, and AI engineering projects built in public.",
+    "title": "Things I *build.*",
+    "intro": "Real artifacts, open code. AI engineering projects land here as they ship.",
+    "statusLabels": {
+      "live": "Live",
+      "open": "Open source",
+      "wip": "In progress"
+    },
     "items": [
       {
-        "id": "modernization",
-        "title": "Legacy modernization",
-        "summary": "Migrating VB6, classic ASP, WebForms and .NET Framework applications to modern .NET, step by step, while the system keeps running.",
-        "bullets": [
-          "System assessment and incremental migration plan",
-          "New screens embedded in the old system, with both running side by side during the migration",
-          "Migration to ASP.NET Core and current .NET versions",
-          "CI/CD pipeline and containerization with Docker",
-          "Tests that protect the business rules that already work"
-        ]
-      },
-      {
-        "id": "support",
-        "title": "Mission-critical system support",
-        "summary": "Maintaining and evolving complex systems with heavy business rules and no room for error.",
-        "bullets": [
-          "Fixes and improvements in legacy systems",
-          "Discovering and documenting business rules",
-          "New features without breaking what already works",
-          "Production monitoring and incident management"
-        ]
-      },
-      {
-        "id": "product",
-        "title": "Product development",
-        "summary": ".NET development in agile teams, from MVP to production.",
-        "bullets": [
-          "Back end with C# and ASP.NET Core, front end with Angular",
-          "Entity Framework and relational databases",
-          "Scrum, backlog refinement and stakeholder demos"
+        "slug": "prace-dev",
+        "featured": true,
+        "status": "live",
+        "title": "prace.dev",
+        "tagline": "This site. Bilingual, server-rendered, shipped and guarded by pipelines.",
+        "note": "Code is public. Text and brand are not reusable.",
+        "highlights": [
+          "ASP.NET Core 11 with Blazor Static SSR, no client framework",
+          "GitHub Actions: tests, Docker image, deploy to Azure Container Apps",
+          "Infrastructure as code with Bicep",
+          "Cost guard: a scheduled workflow checks the month's Azure spend and takes the site offline above a limit"
+        ],
+        "metrics": [],
+        // Optional: the delivery steps from .github/workflows/ci-cd.yml, shown as a strip on the card.
+        "pipeline": {
+          "label": "Delivery pipeline",
+          "steps": [ "Test", "Image", "Deploy", "Smoke test" ],
+          "onFailLabel": "On fail",
+          "onFail": "Rollback"
+        },
+        "tags": [ ".NET 11", "Blazor SSR", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep" ],
+        "links": [
+          { "text": "View on GitHub", "url": "https://github.com/teo-prace/prace", "kind": "repo" },
+          { "text": "Open site", "url": "https://prace.dev", "kind": "site" }
         ]
       }
-    ]
+    ],
+    // Placeholder card after the items. Not a project: no project name. Remove the key to hide it.
+    "next": {
+      "tag": "Next",
+      "title": "First AI project: *coming soon.*",
+      "text": "I'm building it in public. Follow the process on LinkedIn.",
+      "linkText": "Follow on LinkedIn"
+    }
   },
-  "cases": {
-    "title": "Case and *experience.*",
-    "intro": "A demo case with open code, and the experience on real systems behind the method.",
-    "labels": {
-      "context": "Context",
-      "challenge": "Challenge",
-      "solution": "What I did",
-      "result": "Outcome"
-    },
+  "experience": {
+    "tag": "Experience",
+    "title": "In tech *since 2020.*",
+    "more": "More about me",
     "items": [
       {
-        "title": "A consórcio system moved from VB6 to .NET 10 without downtime",
-        "client": "Demo case · Fictional company, open code",
-        "context": "A consórcio (group purchasing) management system with twenty years of legacy: VB6, classic ASP, WebForms, VB.NET and SQL Server procedures, with no automated tests. Built to demonstrate the method on a system with real weight.",
-        "challenge": "Move to .NET 10 with the old system running the whole time, without changing any amount charged unless the business decided it.",
-        "solution": "An assessment with 36 findings, five experiments with automated tests, six decisions recorded with evidence, and the first .NET 10 screens living next to the old ones. The old code was executed as the reference to compare the new one against.",
-        "result": "333,960 late-fee cases compared with the old system, **no unexplained difference**, and legacy problems found before they became incidents.",
-        "tags": [ "VB6", "Classic ASP", "WebForms", ".NET 10", "Blazor", "SQL Server" ],
-        "link": "/en/articles/case-modernizacao-consorcio",
-        "linkText": "Read the full case"
+        "org": "Banrisul",
+        "icon": "bank",
+        "sector": "Banking",
+        "role": "Consórcio in the mobile app",
+        "short": "MVP to product in 2 years, Scrum. **Still in production.**",
+        "detail": "Built the consórcio (group-purchase financing) feature in the bank's mobile app from MVP to product, over 2 years in a Scrum team: refinement with the business, incremental releases, stakeholder demos. It became one of the bank's products and is still in production.",
+        "tags": [ "MVP", "Scrum", "Banking" ]
       },
       {
-        "title": "Geolocated site inspections on a BIM platform",
-        "client": "Professional experience · Construmarket · Construction",
-        "context": "I worked in the BIM (Building Information Modeling) area of Construmarket, a construction technology company focused on digitizing construction projects.",
-        "challenge": "Make field inspections reliable, using location data to confirm that each site visit actually took place on site, and restructure a database that packed too much information into too few tables.",
-        "solution": "I contributed to the application as a whole, with AngularJS on the front end and .NET Core on the back end. I helped geotag inspections on Google Maps using GPS from the mobile devices used in the field, and took part in normalizing the database, with changes versioned through Entity Framework Migrations.",
-        "result": "Inspections recorded with their location and visible on the map, making it possible to **verify that each visit happened on site**, and a database that is more consistent and easier to evolve.",
-        "tags": [ ".NET Core", "AngularJS", "Entity Framework", "Google Maps", "GPS", "BIM" ]
-      },
-      {
-        "title": "Digital consortium product in Banrisul's mobile app",
-        "client": "Professional experience · Banrisul · Banking",
-        "context": "Banrisul's mobile app did not yet offer consortium plans (a Brazilian group-purchase financing product), and the product needed to reach the bank's digital channel.",
-        "challenge": "Build a new digital product line from scratch in a banking environment, with high security, quality and compliance requirements.",
-        "solution": "I worked on it for 2 years, from MVP to product, in a Scrum team: backlog refinement with the business, incremental releases and regular demos to stakeholders.",
-        "result": "The feature launched, became one of the bank's products and **is still in production**.",
-        "tags": [ "MVP", "Scrum", "Digital product", "Banking" ]
+        "org": "Construmarket",
+        "icon": "map-pin",
+        "sector": "Construction tech",
+        "role": "BIM platform",
+        "short": "GPS-geolocated site inspections on Google Maps. .NET Core + AngularJS.",
+        "detail": "Worked across the application, AngularJS front end and .NET Core back end. Helped geotag field inspections on Google Maps from mobile GPS, so each visit could be verified on site, and took part in normalizing the database with Entity Framework Migrations.",
+        "tags": [ ".NET Core", "AngularJS", "Entity Framework", "Google Maps", "BIM" ]
       }
     ]
   },
   "testimonials": {
-    "tag": "Testimonials",
-    "title": "What *clients say.*",
+    "tag": "Kind words",
+    "title": "What *people say.*",
     "items": []
   },
   "about": {
-    "title": "Prace is *Teo's work.*",
-    "lead": "Systems analyst specializing in Microsoft technologies, from **VB6** to **.NET 10**.",
-    "portraitAlt": "Illustrated portrait of Teo in a navy blazer and white T-shirt",
+    "metaTitle": "About · Mateus Ceccagno",
+    "description": "Mateus Prado Ceccagno: AI Engineer, in tech since 2020. Banking and construction tech, modern .NET and Azure, legacy Microsoft background.",
+    "title": "Hi, I'm *Mateus.*",
+    "lead": "**AI Engineer** on modern .NET and Azure.",
+    "portraitAlt": "Illustrated portrait of Mateus in a navy blazer and white T-shirt",
     "paragraphs": [
-      "I'm Mateus Prado Ceccagno, a **.NET developer**. I've worked in technology **since 2020**, with experience in mission-critical systems, where availability and accuracy are business requirements. In civil construction, I worked with GPS geolocation, Google Maps integrations and data normalization. In banking, I built **Banrisul**'s consortium feature from MVP to product.",
-      "I also have experience with large public-sector legacy systems (VB6, ASP, VB.NET, SQL Server), which gave me command of complex business rules.",
-      "My most common role is the **bridge**: I move between the people who know the legacy system and the people who work with modern .NET, and I help decide what must be preserved and what can change. Throughout my career, I've also taught and supported colleagues and taken part in FinOps working groups.",
-      "I prioritize understanding the business rules before writing code, and I translate technical decisions into plain language for the people who make the calls.",
-      "*Prace* comes from my surname, **Pra**do **Ce**ccagno, and *Teo* from Mateus."
+      "I'm Mateus Prado Ceccagno. I've worked in tech **since 2020**, mostly on systems where accuracy is a business requirement.",
+      "Today I build with AI. I use it to read and write code faster. The decisions, the validation and the tests are mine.",
+      "I also have experience with large public-sector legacy systems (VB6, ASP, VB.NET, SQL Server).",
+      "*Prace* comes from my last names, **Pra**do **Ce**ccagno."
     ],
-    "stackTag": "Technologies",
-    "stackTitle": "From *VB6* to modern .NET.",
+    "stackTag": "Stack",
+    "stackTitle": "Modern .NET, *with roots in legacy.*",
     "stack": [
       {
-        "name": "Development",
-        "items": [ "C#", ".NET 10", ".NET Framework", "VB.NET", "VB6", "Classic ASP", "ASP.NET WebForms", "SQL Server", "Entity Framework", "Angular", "AngularJS" ]
+        "name": "Modern .NET and cloud",
+        "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "Docker", "CI/CD", "GitHub Actions", "Azure Container Apps", "Bicep" ]
       },
       {
-        "name": "Architecture and operations",
-        "items": [ "CI/CD", "Docker", "Kubernetes", "Monitoring", "FinOps", "Scrum" ]
+        "name": "Legacy Microsoft",
+        "items": [ "VB6", "Classic ASP", "ASP.NET WebForms", "VB.NET", ".NET Framework", "SQL Server" ]
       },
       {
-        "name": "Study and personal projects",
-        "items": [ "Blazor", "Azure Container Apps", "Bicep", "GitHub Actions" ]
+        "name": "Also",
+        "items": [ "Angular", "AngularJS", "Kubernetes", "Scrum" ]
       }
     ],
     "howTag": "How I work",
     "howTitle": "Principles.",
     "how": [
-      "Small, frequent deliveries with clear progress tracking",
-      "Direct communication with the business, not just the tech team",
-      "Safe change: protect what already works before modernizing",
-      "Remote work, on fixed-scope projects"
+      "Understand the system before changing it.",
+      "Nothing ships without a test.",
+      "AI speeds me up. It doesn't decide for me."
     ]
   },
   "contact": {
-    "title": "Let's *talk.*",
-    "intro": "Tell me a bit about your system or project. I reply within 1 business day.",
+    "metaTitle": "Contact · Mateus Ceccagno",
+    "description": "Get in touch with Mateus Prado Ceccagno, AI Engineer. Open to AI engineering roles.",
+    "title": "Get in *touch.*",
+    "intro": "Recruiting for an AI engineering role, or curious about something here? Write. I reply within 1 business day.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "send": "Send message",
-    "success": "Message sent. Thank you! I'll get back to you soon.",
+    "send": "Send",
+    "success": "Message sent. Thanks, I'll get back to you soon.",
     "failure": "Couldn't send right now. Please try again or use one of the contacts on the side.",
     "required": "Required field.",
     "invalidEmail": "Invalid email.",
-    "directTitle": "Or reach out directly",
+    "directTitle": "Or reach me directly",
     "privacyNote": "Your data is only used to reply to you. See the"
   },
   "articles": {
+    "metaTitle": "Articles · Mateus Ceccagno",
+    "description": "Notes on modern .NET, legacy systems and building with AI.",
     "title": "Articles",
-    "intro": "What I learn maintaining and modernizing .NET systems.",
+    "intro": "Notes on modern .NET, legacy code and building with AI.",
     "empty": "Coming soon.",
     "readMore": "Read article",
     "backToList": "All articles",
     "draft": "Draft"
   },
   "privacy": {
+    "metaTitle": "Privacy · Mateus Ceccagno",
+    "description": "How data sent through prace.dev is handled.",
     "title": "Privacy *policy.*",
     "lead": "How the data you send through this site is handled, in plain language.",
-    "updated": "Last updated November 17, 2026.",
+    "updated": "Last updated December 1, 2026.",
     "sections": [
       {
         "title": "Who is responsible",
@@ -271,15 +224,15 @@
       },
       {
         "title": "What it is used for",
-        "text": "Only to reply to you and talk about your project. Your data is not sold, not used for marketing, and you won't be added to any mailing list."
+        "text": "Only to reply to your message. Your data is not sold, not used for marketing, and you won't be added to any mailing list."
       },
       {
         "title": "Who it is shared with",
-        "text": "With the services needed to run the site: hosting (Microsoft Azure, in Brazil) and email delivery. They process the data only for that purpose."
+        "text": "With the providers needed to run the site: hosting (Microsoft Azure, in Brazil) and email delivery. They process the data only for that purpose."
       },
       {
         "title": "How long it is kept",
-        "text": "For as long as the conversation and any resulting work relationship require. You can ask for deletion at any time."
+        "text": "For as long as the conversation requires. You can ask for deletion at any time."
       },
       {
         "title": "Your rights",
@@ -288,7 +241,7 @@
     ]
   },
   "footer": {
-    "tagline": "I modernize legacy Microsoft systems without stopping operations.",
+    "tagline": "AI Engineer · .NET · Azure.",
     "location": "Porto Alegre, Brazil · UTC−3"
   }
 }

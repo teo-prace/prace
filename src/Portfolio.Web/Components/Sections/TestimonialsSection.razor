@@ -1,19 +1,16 @@
-@* Só aparece quando houver depoimentos em site.json → testimonials.items. *@
+@* Só aparece quando houver recomendações em site.json → testimonials.items. *@
 @if (C.Testimonials.Items.Count > 0)
 {
-    <section class="sec">
+    <section class="sec testimonials">
         <div class="wrap">
-            <div class="sec-head">
-                <p class="sec-tag">@C.Testimonials.Tag</p>
-                <h2 class="title">@Rich.Render(C.Testimonials.Title)</h2>
-            </div>
-            <div class="cell-grid">
+            <SectionHead Tag="@C.Testimonials.Tag" Title="@C.Testimonials.Title" />
+            <div class="bento bento-3">
                 @foreach (var t in C.Testimonials.Items)
                 {
-                    <figure class="cell quote">
+                    <figure class="tile quote">
                         <span class="quote-mark" aria-hidden="true">“</span>
                         <blockquote>@t.Quote</blockquote>
-                        <figcaption class="mono-label">@t.Author · @t.Role</figcaption>
+                        <figcaption class="mono tile-foot">@t.Author · @t.Role</figcaption>
                     </figure>
                 }
             </div>

@@ -1,0 +1,48 @@
+@inject IOptions<SiteOptions> Site
+@*
+    Projetos: todos os itens de projects.items, na ordem, e o bloco provisório (projects.next).
+    Na Home vem com título e link para /projects; na página /projects, só a grade (o título fica no topo).
+*@
+
+<section class="sec band projects" aria-labelledby="@(ShowHeading ? "projects-title" : null)">
+    <div class="wrap">
+        @if (ShowHeading)
+        {
+            <SectionHead Id="projects-title" Tag="@C.Home.ProjectsTag" Title="@C.Home.ProjectsTitle"
+                         LinkHref="@($"/{Lang}/projects")" LinkText="@C.Home.AllProjects" />
+        }
+        <div class="bento bento-work">
+            @foreach (var item in C.Projects.Items)
+            {
+                <ProjectCard Item="item" Labels="C.Projects.StatusLabels" Level="@(ShowHeading ? 3 : 2)" />
+            }
+            @if (C.Projects.Next is { } next)
+            {
+                <article class="tile tile-dashed project-next">
+                    <p class="mono">@next.Tag</p>
+                    @if (ShowHeading)
+                    {
+                        <h3>@Rich.Render(next.Title)</h3>
+                    }
+                    else
+                    {
+                        <h2>@Rich.Render(next.Title)</h2>
+                    }
+                    <p>@next.Text</p>
+                    @if (!string.IsNullOrEmpty(Site.Value.LinkedInUrl))
+                    {
+                        <div class="tile-foot">
+                            <a class="link" href="@Site.Value.LinkedInUrl" rel="noopener" target="_blank">@next.LinkText <span class="arr" aria-hidden="true">↗</span></a>
+                        </div>
+                    }
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Lang { get; set; } = "";
+    [Parameter, EditorRequired] public SiteContent C { get; set; } = default!;
+    [Parameter] public bool ShowHeading { get; set; }
+}

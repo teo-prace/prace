@@ -1,5 +1,5 @@
 ---
-title: Case demonstrativo: modernizando um sistema de consórcio sem parar a operação
+title: Case demonstrativo: migrando um sistema de consórcio legado para o .NET 10, uma tela por vez
 summary: Um sistema legado completo, de VB6 a WebForms, migrado para .NET 10 uma tela por vez, com o sistema antigo no ar o tempo todo. O código está aberto.
 date: 2026-11-22
 tags: Case, WebForms, VB6, .NET 10, Blazor
@@ -99,7 +99,7 @@ configuração, sem publicar nada e sem reiniciar o sistema.
 | Bug da tela nova pego antes de ir ao ar | 1, um filtro que devolvia 12 linhas em vez de 50, sem erro nenhum |
 | Testes automatizados | 48 |
 
-## Como eu trabalho
+## O método
 
 Diagnóstico, plano em etapas pequenas e migração com o sistema rodando. Cada decisão importante ficou
 registrada com a evidência que a sustenta. O repositório tem o caminho inteiro: o sistema recebido, o
@@ -107,4 +107,4 @@ diagnóstico, os experimentos, as decisões e o sistema novo.
 
 Uso ferramentas de IA para ler e escrever código mais rápido. As decisões, a validação e os testes são meus.
 
-Tem um sistema parecido? [Vamos conversar](/pt/contact).
+Dúvidas sobre o método? [Fale comigo](/pt/contact).

@@ -14,7 +14,8 @@ public abstract class LocalizedPage : ComponentBase
     [Inject] private IOptions<SiteOptions> SiteOptions { get; set; } = default!;
 
     protected SiteContent C { get; private set; } = default!;
-    protected string Brand => SiteOptions.Value.Brand;
+    // Nome nos títulos das páginas (Site:Name).
+    protected string Name => SiteOptions.Value.Name;
 
     protected override void OnParametersSet()
     {

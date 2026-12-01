@@ -3,7 +3,11 @@
 @inject ArticleService ArticleService
 @inject IOptions<FeatureOptions> Features
 
-<PageTitle>@C.Articles.Title · @Brand</PageTitle>
+<PageTitle>@C.Articles.MetaTitle</PageTitle>
+<HeadContent>
+    <SeoLinks />
+    <meta name="description" content="@C.Articles.Description" />
+</HeadContent>
 
 <PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.Articles" Title="@C.Articles.Title" Lead="@C.Articles.Intro" />
 
@@ -11,14 +15,14 @@
     <div class="wrap">
         @if (items.Count == 0)
         {
-            <p class="body-text">@C.Articles.Empty</p>
+            <div class="tile tile-dashed"><p>@C.Articles.Empty</p></div>
         }
         else
         {
-            <div class="cell-grid">
+            <div class="bento bento-3">
                 @foreach (var article in items)
                 {
-                    <ArticleCard Lang="@Lang" Article="article" C="C" />
+                    <ArticleCard Lang="@Lang" Article="article" C="C" Level="2" />
                 }
             </div>
         }
