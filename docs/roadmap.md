@@ -1,6 +1,6 @@
 # Roteiro de funcionalidades
 
-O site é o portfólio pessoal do Teo (Prace): **AI Engineer** em .NET moderno e Azure, com base em legado
+O site é o portfólio pessoal de Mateus Prado Ceccagno (marca Prace): **AI Engineer** em .NET moderno e Azure, com base em legado
 Microsoft. Público: engenheiros sêniores e recrutadores técnicos. Inglês é o idioma padrão.
 
 Ideias para o site se destacar e **onde cada uma se encaixa** na estrutura atual.
@@ -18,7 +18,8 @@ ele aparece na Home e em `/{lang}/projects`.
 
 - `slug`, `status` (`live` | `open` | `wip`), `featured` e URLs externas iguais nos dois idiomas (um teste confere)
 - `highlights`: até 4 linhas curtas · `metrics`: só números reais e públicos (ou `[]`)
-- Opcionais (`note`, `aiNote`): nos dois idiomas ou em nenhum
+- Opcionais (`note`, `aiNote`, `pipeline`): nos dois idiomas ou em nenhum
+- `pipeline`: `{ "label", "steps": [...], "onFailLabel", "onFail" }`. Etapas reais do CI/CD do projeto, mostradas como uma faixa numerada no card (o `onFail`, ex.: rollback, aparece tracejado)
 - O card provisório `projects.next` some quando a chave é removida
 
 ## Pronto

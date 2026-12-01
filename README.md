@@ -1,9 +1,9 @@
 # Portfolio
 
-Portfólio de Teo Prace (Mateus Prado Ceccagno), AI Engineer. Site bilíngue (EN/PT) feito com **ASP.NET Core 11 + Blazor Static SSR**, empacotado em **Docker**
+Portfólio de Mateus Prado Ceccagno (marca Prace), AI Engineer. Site bilíngue (EN/PT) feito com **ASP.NET Core 11 + Blazor Static SSR**, empacotado em **Docker**
 e publicado no **Azure Container Apps** via **GitHub Actions**.
 
-*Portfolio of Teo Prace (Mateus Prado Ceccagno), AI Engineer. Bilingual (EN/PT) website built with **ASP.NET Core 11 + Blazor Static SSR**, packaged with **Docker**
+*Portfolio of Mateus Prado Ceccagno (brand: Prace), AI Engineer. Bilingual (EN/PT) website built with **ASP.NET Core 11 + Blazor Static SSR**, packaged with **Docker**
 and deployed to **Azure Container Apps** through **GitHub Actions**.*
 
 ## Rodar localmente / Run locally
@@ -50,6 +50,6 @@ Redirecionamentos 301 das páginas antigas / 301 redirects from old pages:
 
 ## Licença / License
 
-© Teo Prace. Todos os direitos reservados. Código público para fins de portfólio; textos, marca e logos não podem ser reutilizados.
+© Mateus Prado Ceccagno (Prace). Todos os direitos reservados. Código público para fins de portfólio; textos, marca e logos não podem ser reutilizados.
 
-© Teo Prace. All rights reserved. Code is public for portfolio purposes; text, brand and logos may not be reused.
+© Mateus Prado Ceccagno (Prace). All rights reserved. Code is public for portfolio purposes; text, brand and logos may not be reused.

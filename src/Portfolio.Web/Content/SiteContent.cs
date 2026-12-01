@@ -1,7 +1,7 @@
 namespace Portfolio.Web.Content;
 
 // Modelo dos textos do site. Os valores ficam em Content/{pt,en}/site.json.
-// Nos textos, *assim* vira itálico serifado e **assim** vira negrito (veja Rich.cs).
+// Nos textos, *assim* vira destaque na cor de acento e **assim** vira negrito (veja Rich.cs).
 public sealed class SiteContent
 {
     public BrandContent Brand { get; init; } = new();
@@ -36,6 +36,9 @@ public sealed class NavContent
     public string SwitchLanguage { get; init; } = "";
     public string ThemeToggle { get; init; } = "";
     public string Menu { get; init; } = "";
+    // aria-label dos menus principal e do rodapé.
+    public string MainAria { get; init; } = "";
+    public string FooterAria { get; init; } = "";
     public string SkipToContent { get; init; } = "";
     // aria-label do logo (link para a Home).
     public string HomeAria { get; init; } = "";
@@ -74,6 +77,8 @@ public sealed class EdgeContent
 
 public sealed class EdgeItem
 {
+    // Ícone do bloco (veja Shared/Icon.razor). Igual nos dois idiomas.
+    public string? Icon { get; init; }
     public string Title { get; init; } = "";
     public string Text { get; init; } = "";
     // Opcional: tecnologias mostradas como chips no bloco.
@@ -180,7 +185,7 @@ public sealed class ExperienceContent
 public sealed class ExperienceItem
 {
     public string Org { get; init; } = "";
-    // Ícone do bloco: bank | map-pin | stack (veja Shared/Icon.razor). Igual nos dois idiomas.
+    // Ícone do bloco: bank | map-pin | stack | spark | archive (veja Shared/Icon.razor). Igual nos dois idiomas.
     public string? Icon { get; init; }
     public string Sector { get; init; } = "";
     public string Role { get; init; } = "";

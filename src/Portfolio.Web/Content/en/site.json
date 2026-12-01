@@ -1,6 +1,6 @@
 {
-  // DRAFT: review every text. Keep it in sync with ../pt/site.json (a test checks this).
-  // *text* = serif italic (title highlight) · **text** = bold
+  // Keep it in sync with ../pt/site.json (a test checks this). Never invent numbers, companies or testimonials.
+  // *text* = accent highlight (end of a title) · **text** = bold
   "brand": {
     "logoSubtitle": "AI ENGINEER · .NET"
   },
@@ -15,13 +15,15 @@
     "switchLanguage": "PT",
     "themeToggle": "Toggle light/dark theme",
     "menu": "Menu",
+    "mainAria": "Main",
+    "footerAria": "Footer",
     "skipToContent": "Skip to content",
-    "homeAria": "Teo Prace, home"
+    "homeAria": "Prace, home"
   },
   "home": {
     "title": "Mateus Ceccagno · AI Engineer · .NET",
-    "description": "Mateus \"Teo\" Prado Ceccagno, AI Engineer. Builds with AI on modern .NET and Azure, with a background in legacy Microsoft systems.",
-    "eyebrow": "Mateus Prado Ceccagno · Teo",
+    "description": "Mateus Prado Ceccagno, AI Engineer. Builds with AI on modern .NET and Azure, with a background in legacy Microsoft systems.",
+    "eyebrow": "Mateus Prado Ceccagno",
     "openToRoles": "Open to AI engineering roles",
     "headline": "AI Engineer. *Built on .NET.*",
     "lead": "I build with AI on modern **.NET** and **Azure**, with a background in legacy Microsoft systems, from VB6 to WebForms.",
@@ -33,18 +35,21 @@
       "title": "AI, modern .NET, *and the legacy underneath.*",
       "items": [
         {
+          "icon": "spark",
           "title": "AI in the loop",
           "text": "AI tools speed up how I read and write code. Decisions, validation and tests stay with me."
         },
         {
+          "icon": "stack",
           "title": "Modern .NET and Azure",
           "text": "This site runs on it.",
           "chips": [ ".NET 11", "ASP.NET Core", "Blazor", "Docker", "CI/CD", "Azure Container Apps", "Bicep" ]
         },
         {
+          "icon": "archive",
           "title": "Legacy background",
           "text": "I can read the code nobody documented.",
-          "chips": [ "VB6", "classic ASP", "WebForms", "VB.NET", "SQL Server" ]
+          "chips": [ "VB6", "Classic ASP", "WebForms", "VB.NET", "SQL Server" ]
         }
       ]
     },
@@ -65,7 +70,7 @@
     // Optional keys ("note", "aiNote", "pipeline", "next") must exist in both languages or in neither.
     // Metrics: real, public numbers only.
     "metaTitle": "Projects · Mateus Ceccagno",
-    "description": "Projects by Teo Prace, AI Engineer: this site on Azure, and AI engineering projects built in public.",
+    "description": "Projects by Mateus Prado Ceccagno, AI Engineer: this site on Azure, and AI engineering projects built in public.",
     "title": "Things I *build.*",
     "intro": "Real artifacts, open code. AI engineering projects land here as they ship.",
     "statusLabels": {
@@ -142,22 +147,22 @@
   },
   "about": {
     "metaTitle": "About · Mateus Ceccagno",
-    "description": "Mateus \"Teo\" Prado Ceccagno: AI Engineer, in tech since 2020. Banking and construction tech, modern .NET and Azure, legacy Microsoft background.",
-    "title": "Hi, I'm *Teo.*",
+    "description": "Mateus Prado Ceccagno: AI Engineer, in tech since 2020. Banking and construction tech, modern .NET and Azure, legacy Microsoft background.",
+    "title": "Hi, I'm *Mateus.*",
     "lead": "**AI Engineer** on modern .NET and Azure.",
-    "portraitAlt": "Illustrated portrait of Teo in a navy blazer and white T-shirt",
+    "portraitAlt": "Illustrated portrait of Mateus in a navy blazer and white T-shirt",
     "paragraphs": [
       "I'm Mateus Prado Ceccagno. I've worked in tech **since 2020**, mostly on systems where accuracy is a business requirement.",
       "Today I build with AI. I use it to read and write code faster. The decisions, the validation and the tests are mine.",
       "I also have experience with large public-sector legacy systems (VB6, ASP, VB.NET, SQL Server).",
-      "*Prace* comes from my surname, **Pra**do **Ce**ccagno, and *Teo* from Mateus."
+      "*Prace* comes from my last names, **Pra**do **Ce**ccagno."
     ],
     "stackTag": "Stack",
     "stackTitle": "Modern .NET, *with roots in legacy.*",
     "stack": [
       {
         "name": "Modern .NET and cloud",
-        "items": [ "C#", ".NET 10", "ASP.NET Core", "Blazor", "Entity Framework", "Docker", "CI/CD", "GitHub Actions", "Azure Container Apps", "Bicep" ]
+        "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "Docker", "CI/CD", "GitHub Actions", "Azure Container Apps", "Bicep" ]
       },
       {
         "name": "Legacy Microsoft",
@@ -178,7 +183,7 @@
   },
   "contact": {
     "metaTitle": "Contact · Mateus Ceccagno",
-    "description": "Get in touch with Teo Prace, AI Engineer. Open to AI engineering roles.",
+    "description": "Get in touch with Mateus Prado Ceccagno, AI Engineer. Open to AI engineering roles.",
     "title": "Get in *touch.*",
     "intro": "Recruiting for an AI engineering role, or curious about something here? Write. I reply within 1 business day.",
     "name": "Name",
@@ -211,7 +216,7 @@
     "sections": [
       {
         "title": "Who is responsible",
-        "text": "This site is run by Mateus Prado Ceccagno (Teo Prace). For anything about your data, write to teo@prace.dev."
+        "text": "This site is run by Mateus Prado Ceccagno (Prace). For anything about your data, write to teo@prace.dev."
       },
       {
         "title": "What data is collected",

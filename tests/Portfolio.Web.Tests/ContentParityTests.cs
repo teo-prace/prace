@@ -88,11 +88,15 @@ public class ContentParityTests
         Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
     }
 
-    // Dados que não são texto (ícones da experiência) ficam iguais em todos os idiomas.
-    [Fact]
-    public void Experience_icons_match_across_languages()
+    // Dados que não são texto (ícones dos diferenciais e da experiência) ficam iguais em todos os idiomas.
+    [Theory]
+    [InlineData("experience")]
+    [InlineData("home.edge")]
+    public void Icons_match_across_languages(string section)
     {
-        string?[] Icons(string lang) => Load(lang).RootElement.GetProperty("experience").GetProperty("items")
+        string?[] Icons(string lang) => section.Split('.')
+            .Aggregate(Load(lang).RootElement, (e, key) => e.GetProperty(key))
+            .GetProperty("items")
             .EnumerateArray()
             .Select(i => i.TryGetProperty("icon", out var icon) ? icon.GetString() : null)
             .ToArray();
@@ -113,6 +117,7 @@ public class ContentParityTests
             if (text.Contains('—')) problems.Add($"[{lang}] travessão (—) no site.json");
             foreach (var phrase in ContentRules.ForbiddenPhrases.Where(p => text.Contains(p, StringComparison.OrdinalIgnoreCase)))
                 problems.Add($"[{lang}] \"{phrase}\" no site.json");
+            if (ContentRules.Nickname.IsMatch(text)) problems.Add($"[{lang}] \"Teo\" no site.json (use Mateus)");
             foreach (var name in new[] { "legacy-to-dotnet10-consorcio", "CeCons" })
                 if (text.Contains(name, StringComparison.OrdinalIgnoreCase))
                     problems.Add($"[{lang}] \"{name}\" no site.json");
@@ -174,12 +179,13 @@ public class ContentParityTests
 
 internal static class Paths
 {
-    public static string ContentRoot()
+    public static string ContentRoot() => Path.Combine(RepoRoot(), "src", "Portfolio.Web", "Content");
+
+    public static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Portfolio.slnx")))
             dir = dir.Parent;
-        if (dir is null) throw new InvalidOperationException("Portfolio.slnx não encontrado.");
-        return Path.Combine(dir.FullName, "src", "Portfolio.Web", "Content");
+        return dir?.FullName ?? throw new InvalidOperationException("Portfolio.slnx não encontrado.");
     }
 }

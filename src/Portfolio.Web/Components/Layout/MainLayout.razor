@@ -20,7 +20,7 @@
         <div class="wrap header-inner">
             <BrandMark Lang="@lang" />
 
-            <nav class="nav" aria-label="Main">
+            <nav class="nav" aria-label="@c.Nav.MainAria">
                 <a class="nav-link" href="/@lang/projects">@c.Nav.Projects</a>
                 @if (showArticles)
                 {
@@ -69,7 +69,7 @@
                     </a>
                     <p class="footer-tagline">@c.Footer.Tagline</p>
                 </div>
-                <nav class="footer-links" aria-label="Footer">
+                <nav class="footer-links" aria-label="@c.Nav.FooterAria">
                     <a href="/@lang/projects">@c.Nav.Projects</a>
                     <a href="/@lang/about">@c.Nav.About</a>
                     <a href="/@lang/contact">@c.Nav.Contact</a>
@@ -88,7 +88,7 @@
                 </nav>
             </div>
             <p class="footer-copy">
-                <span>© @DateTime.UtcNow.Year @Site.Value.Signature · @Site.Value.Owner · @c.Footer.Location</span>
+                <span>© @DateTime.UtcNow.Year @Site.Value.Owner · @c.Footer.Location</span>
                 <a href="/@lang/privacy">@c.Nav.Privacy</a>
             </p>
         </div>
