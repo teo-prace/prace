@@ -42,6 +42,10 @@ builder.Services.AddRateLimiter(options =>
         if (ctx.Request.Path.StartsWithSegments("/healthz"))
             return RateLimitPartition.GetNoLimiter("healthz");
 
+        // Arquivos estáticos (CSS, JS, imagens, fontes) também: uma página puxa vários de uma vez.
+        if (IsStaticAsset(ctx.Request.Path))
+            return RateLimitPartition.GetNoLimiter("static");
+
         // Atrás do ingress do Azure, o IP real vem do X-Forwarded-For (ASPNETCORE_FORWARDEDHEADERS_ENABLED).
         // Quando a Cloudflare estiver na frente (proxy), trocar para o cabeçalho CF-Connecting-IP.
         var ip = ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown";
@@ -126,3 +130,12 @@ app.MapGet("/sitemap.xml", (HttpContext ctx, ArticleService articles, IOptions<F
 app.MapRazorComponents<App>();
 
 app.Run();
+
+static bool IsStaticAsset(PathString path)
+{
+    if (path.StartsWithSegments("/_framework"))
+        return true;
+    var extension = Path.GetExtension(path.Value ?? "");
+    return extension.ToLowerInvariant() is ".css" or ".js" or ".mjs" or ".map" or ".webp" or ".png" or ".jpg"
+        or ".jpeg" or ".gif" or ".svg" or ".ico" or ".woff" or ".woff2";
+}

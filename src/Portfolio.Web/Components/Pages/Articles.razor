@@ -5,6 +5,7 @@
 
 <PageTitle>@C.Articles.MetaTitle</PageTitle>
 <HeadContent>
+    <SeoLinks />
     <meta name="description" content="@C.Articles.Description" />
 </HeadContent>
 
@@ -21,7 +22,7 @@
             <div class="bento bento-3">
                 @foreach (var article in items)
                 {
-                    <ArticleCard Lang="@Lang" Article="article" C="C" />
+                    <ArticleCard Lang="@Lang" Article="article" C="C" Level="2" />
                 }
             </div>
         }

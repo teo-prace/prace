@@ -1,0 +1,16 @@
+@inject NavigationManager Nav
+@*
+    Endereço canônico e versões nos outros idiomas (hreflang). Vai dentro do <HeadContent> de cada página.
+    A página 404 não usa: ela pede noindex e não tem versões em outros idiomas.
+*@
+@{
+    var baseUrl = Nav.BaseUri.TrimEnd('/');
+    var path = "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0];
+}
+@foreach (var alt in ContentService.Languages)
+{
+    <link rel="alternate" hreflang="@ContentService.HtmlLang(alt)" href="@($"{baseUrl}{ContentService.SwitchLanguagePath(path, alt)}")" />
+}
+@* Para quem não fala nenhum dos idiomas: a raiz escolhe pelo idioma do navegador. *@
+<link rel="alternate" hreflang="x-default" href="@($"{baseUrl}/")" />
+<link rel="canonical" href="@($"{baseUrl}{path}")" />

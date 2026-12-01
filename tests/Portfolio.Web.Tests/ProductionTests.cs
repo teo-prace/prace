@@ -116,10 +116,12 @@ public class ProductionTests
         Assert.Contains("Rollback", html);
     }
 
-    // O bloco ".NET moderno e Azure" lista a versão em que o site roda.
+    // Home e Sobre listam a versão em que o site roda (.NET 10 só aparece no artigo do kit).
     [Theory]
     [InlineData("/en")]
     [InlineData("/pt")]
+    [InlineData("/en/about")]
+    [InlineData("/pt/about")]
     public async Task Home_edge_lists_the_dotnet_version_this_site_runs_on(string url)
     {
         var html = await Page(Client(), url);
@@ -163,10 +165,86 @@ public class ProductionTests
     [InlineData("/pt/contact")]
     [InlineData("/en/privacy")]
     [InlineData("/pt/privacy")]
+    [InlineData("/en/articles")]
+    [InlineData("/pt/articles")]
     public async Task Pages_have_no_consulting_language(string url)
     {
         var html = await Page(Client(), url);
         var hits = ContentRules.ForbiddenPhrases.Where(p => html.Contains(p, StringComparison.OrdinalIgnoreCase)).ToList();
         Assert.True(hits.Count == 0, $"{url}: " + string.Join(", ", hits));
+    }
+
+    // O nome público é sempre "Mateus" (a marca continua Prace). O e-mail teo@ é minúsculo e não conta.
+    [Theory]
+    [InlineData("/en")]
+    [InlineData("/pt")]
+    [InlineData("/en/projects")]
+    [InlineData("/pt/projects")]
+    [InlineData("/en/about")]
+    [InlineData("/pt/about")]
+    [InlineData("/en/contact")]
+    [InlineData("/pt/contact")]
+    [InlineData("/en/privacy")]
+    [InlineData("/pt/privacy")]
+    [InlineData("/en/articles")]
+    [InlineData("/pt/articles")]
+    [InlineData("/en/articles/case-modernizacao-consorcio")]
+    [InlineData("/pt/articles/case-modernizacao-consorcio")]
+    [InlineData("/xx")]
+    public async Task Pages_never_use_the_nickname(string url)
+    {
+        var response = await Client().GetAsync(url);
+        var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
+        Assert.False(ContentRules.Nickname.IsMatch(html), $"{url}: contém \"{ContentRules.Nickname}\"");
+    }
+
+    // Arquivos estáticos não contam no limite por IP (navegar rápido não pode dar 429 por causa de CSS/JS/imagens).
+    [Fact]
+    public async Task Static_assets_are_not_rate_limited()
+    {
+        var client = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(b => b.UseSetting("RateLimit:RequestsPerMinute", "2"))
+            .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+
+        for (var i = 0; i < 6; i++)
+        {
+            Assert.NotEqual(HttpStatusCode.TooManyRequests, (await client.GetAsync("/app.css")).StatusCode);
+            Assert.NotEqual(HttpStatusCode.TooManyRequests, (await client.GetAsync("/img/mateus-480.webp")).StatusCode);
+            Assert.NotEqual(HttpStatusCode.TooManyRequests, (await client.GetAsync("/_framework/blazor.web.js")).StatusCode);
+        }
+
+        // Páginas continuam limitadas.
+        await client.GetAsync("/en");
+        await client.GetAsync("/en");
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await client.GetAsync("/en")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Not_found_page_is_not_indexed()
+    {
+        var response = await Client().GetAsync("/xx");
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Contains("<meta name=\"robots\" content=\"noindex\"", html);
+        Assert.Contains("<meta name=\"description\"", html);
+        Assert.DoesNotContain("rel=\"canonical\"", html);
+        Assert.DoesNotContain("rel=\"alternate\"", html);
+    }
+
+    // Títulos sem pular nível (h1 → h2 → h3).
+    [Theory]
+    [InlineData("/en")]
+    [InlineData("/en/projects")]
+    [InlineData("/en/about")]
+    [InlineData("/en/contact")]
+    [InlineData("/en/privacy")]
+    [InlineData("/en/articles")]
+    public async Task Headings_do_not_skip_levels(string url)
+    {
+        var html = await Page(Client(), url);
+        var levels = Regex.Matches(html, "<h([1-6])[\\s>]").Select(m => int.Parse(m.Groups[1].Value)).ToList();
+        Assert.Equal(1, levels.FirstOrDefault());
+        for (var i = 1; i < levels.Count; i++)
+            Assert.True(levels[i] <= levels[i - 1] + 1, $"{url}: h{levels[i - 1]} seguido de h{levels[i]}");
     }
 }

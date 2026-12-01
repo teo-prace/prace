@@ -3,6 +3,7 @@
 
 <PageTitle>@C.Privacy.MetaTitle</PageTitle>
 <HeadContent>
+    <SeoLinks />
     <meta name="description" content="@C.Privacy.Description" />
 </HeadContent>
 
@@ -16,7 +17,7 @@
                 var s = C.Privacy.Sections[i];
                 <li class="tile">
                     <p class="mono">@((i + 1).ToString("00"))</p>
-                    <h3>@s.Title</h3>
+                    <h2>@s.Title</h2>
                     <p>@s.Text</p>
                 </li>
             }

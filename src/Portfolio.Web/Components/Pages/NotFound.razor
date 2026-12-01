@@ -3,6 +3,10 @@
 @inject IOptions<SiteOptions> Site
 
 <PageTitle>404 · @Site.Value.Name</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Page not found. Página não encontrada." />
+</HeadContent>
 
 <section class="hero hero-center not-found">
     <div class="wrap">

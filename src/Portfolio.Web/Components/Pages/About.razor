@@ -3,13 +3,14 @@
 
 <PageTitle>@C.About.MetaTitle</PageTitle>
 <HeadContent>
+    <SeoLinks />
     <meta name="description" content="@C.About.Description" />
 </HeadContent>
 
 <PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.About" Title="@C.About.Title" Lead="@C.About.Lead">
     <Aside>
         <figure class="tile tile-portrait tile-portrait-aside">
-            <Portrait Alt="@C.About.PortraitAlt" Eager="true" Sizes="(max-width: 760px) 100vw, 360px" />
+            <div class="portrait-frame"><Portrait Alt="@C.About.PortraitAlt" Eager="true" Sizes="(max-width: 760px) 100vw, 360px" /></div>
         </figure>
     </Aside>
 </PageHero>
