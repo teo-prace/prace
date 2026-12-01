@@ -597,6 +597,8 @@ main > .sec:last-child { padding-bottom: var(--section); }
     object-fit: cover;
     object-position: 50% 12%;
 }
+/* Avatar vazio enquanto a foto nova não chega: silhueta em cinza claro, sem rosto */
+.portrait-frame .portrait-placeholder { top: 14%; height: 86%; fill: var(--line-strong); opacity: .7; }
 .portrait-caption {
     display: grid;
     gap: 2px;

@@ -22,22 +22,22 @@
   },
   "home": {
     "title": "Mateus Ceccagno · AI Engineer · .NET",
-    "description": "Mateus Prado Ceccagno, AI Engineer on modern .NET. Production C#, ASP.NET Core and Azure since 2020; LLM apps, RAG and agents built in public.",
+    "description": "Mateus Prado Ceccagno, AI Engineer on .NET. Production C#, ASP.NET Core and Azure since 2021; LLM apps, RAG and agents built in public.",
     "eyebrow": "Mateus Prado Ceccagno",
     "openToRoles": "Open to AI engineering roles",
-    "headline": "AI Engineer. *Built on modern .NET.*",
-    "lead": "Production software in **C#, ASP.NET Core and Azure** since 2020. Now building **LLM apps, RAG and agents** in public, one project at a time.",
+    "headline": "AI Engineer. *Built on .NET.*",
+    "lead": "Production software in **C#, ASP.NET Core and Azure** since 2021. Now building **LLM apps, RAG and agents** in public, one project at a time.",
     "ctaPrimary": "See projects",
     "ctaSecondary": "Get in touch",
     // Two blocks only: modern .NET (the base, big tile) first, LLMs (the direction) second. Legacy is one clause, not a block.
     "edge": {
       "tag": "What I bring",
-      "title": "Modern .NET at the core, *LLMs on top.*",
+      "title": ".NET at the core, *LLMs on top.*",
       "items": [
         {
           "icon": "stack",
-          "title": "Modern .NET and Azure",
-          "text": "In production since 2020, and this site runs on it. Fluent in the legacy side (VB6, WebForms) when a migration needs it.",
+          "title": ".NET and Azure",
+          "text": "In production since 2021, and this site runs on it. Fluent in the legacy side (VB6, WebForms) when a migration needs it.",
           "chips": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "SQL Server", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep" ]
         },
         {
@@ -65,7 +65,7 @@
     // Optional keys ("note", "aiNote", "pipeline", "next") must exist in both languages or in neither.
     // Metrics: real, public numbers only.
     "metaTitle": "Projects · Mateus Ceccagno",
-    "description": "Projects by Mateus Prado Ceccagno, AI Engineer on modern .NET: this site on Azure, and AI engineering projects built in public.",
+    "description": "Projects by Mateus Prado Ceccagno, AI Engineer on .NET: this site on Azure, and AI engineering projects built in public.",
     "title": "Things I *build.*",
     "intro": "One live system, and AI engineering projects built in public. Each one lands here, with code, as it ships.",
     "statusLabels": {
@@ -174,7 +174,7 @@
   },
   "experience": {
     "tag": "Experience",
-    "title": "In tech *since 2020.*",
+    "title": "In tech *since 2021.*",
     "more": "More about me",
     "items": [
       {
@@ -204,21 +204,21 @@
   },
   "about": {
     "metaTitle": "About · Mateus Ceccagno",
-    "description": "Mateus Prado Ceccagno: AI Engineer on modern .NET. C# and Azure since 2020, now building LLM apps, RAG and agents in public.",
+    "description": "Mateus Prado Ceccagno: AI Engineer on .NET. Microsoft stack since 2021, now building LLM apps, RAG and agents in public.",
     "title": "Hi, I'm *Mateus.*",
-    "lead": "**AI Engineer** on modern .NET: production C# and Azure, now LLM apps, RAG and agents.",
-    "portraitAlt": "Illustrated portrait of Mateus in a navy blazer and white T-shirt",
+    "lead": "**AI Engineer** on .NET: production C# and Azure, now LLM apps, RAG and agents.",
+    "portraitAlt": "Placeholder avatar, Mateus's photo is coming soon",
     "paragraphs": [
-      "I'm Mateus Prado Ceccagno. I've built software in C# and .NET **since 2020**, on banking and construction systems.",
-      "Now I'm moving into AI engineering the hands-on way: LLM apps, RAG, tool-calling agents and fine-tuning, each one public and measured. I use AI to code faster; the decisions and the tests stay mine.",
+      "I'm Mateus Prado Ceccagno. I've built software on the Microsoft stack **since 2021**, on banking and construction systems.",
+      "Now I'm adding AI engineering on top of that base, hands-on: LLM apps, RAG, tool-calling agents and fine-tuning, each one public and measured. I use AI to code faster; the decisions and the tests stay mine.",
       "*Prace* comes from my last names, **Pra**do **Ce**ccagno."
     ],
     "stackTag": "Stack",
     "stackTitle": ".NET at the core, *LLMs on top.*",
     "stack": [
       {
-        "name": "Modern .NET and cloud",
-        "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "SQL Server", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep", "VB.NET / WebForms (legacy)" ]
+        "name": ".NET and cloud",
+        "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "SQL Server", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep", "VB.NET", "VB6", "ASP.NET WebForms", "Classic ASP" ]
       },
       {
         "name": "AI engineering",
@@ -251,9 +251,9 @@
   },
   "articles": {
     "metaTitle": "Articles · Mateus Ceccagno",
-    "description": "Notes on modern .NET, legacy systems and building with AI.",
+    "description": "Notes on building with LLMs and .NET.",
     "title": "Articles",
-    "intro": "Notes on modern .NET, legacy code and building with AI.",
+    "intro": "Notes on building with LLMs and .NET.",
     "empty": "Coming soon.",
     "readMore": "Read article",
     "backToList": "All articles",
@@ -293,7 +293,7 @@
     ]
   },
   "footer": {
-    "tagline": "AI Engineer · modern .NET · Azure.",
+    "tagline": "AI Engineer · .NET · Azure.",
     "location": "Porto Alegre, Brazil · UTC−3"
   }
 }
