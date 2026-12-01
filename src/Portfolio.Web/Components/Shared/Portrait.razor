@@ -1,22 +1,19 @@
 @*
-    Retrato do Mateus (fundo transparente). O navegador escolhe 480px ou 960px conforme a tela.
-    Original em assets/brand/mateus-avatar-original.png; para regerar, veja assets/brand/README.md.
+    Espaço da foto do Mateus. Por enquanto, um avatar vazio (silhueta neutra) esperando a foto nova.
+    Para voltar a usar uma foto: troque o <svg> por um <img class="portrait"> com srcset
+    (as imagens antigas continuam em wwwroot/img/mateus-480.webp e mateus-960.webp).
     Aparece dentro de um bloco (.tile-portrait), que define o recorte.
 *@
-<img class="portrait @Class"
-     src="@Assets["img/mateus-480.webp"]"
-     srcset="@Assets["img/mateus-480.webp"] 480w, @Assets["img/mateus-960.webp"] 960w"
-     sizes="@Sizes"
-     width="480" height="525"
-     alt="@Alt"
-     loading="@(Eager ? "eager" : "lazy")"
-     decoding="async" />
+<svg class="portrait portrait-placeholder @Class" viewBox="0 0 480 525" preserveAspectRatio="xMidYMax meet"
+     role="img" aria-label="@Alt" focusable="false">
+    <circle cx="240" cy="205" r="92" />
+    <path d="M60 525c0-112 81-190 180-190s180 78 180 190z" />
+</svg>
 
 @code {
     [Parameter, EditorRequired] public string Alt { get; set; } = "";
     [Parameter] public string? Class { get; set; }
-    // true quando aparece no topo da página (não adiar o carregamento).
+    // Mantidos para a foto voltar sem mexer em quem usa o componente.
     [Parameter] public bool Eager { get; set; }
-    // Largura exibida, para o navegador escolher a imagem certa.
     [Parameter] public string Sizes { get; set; } = "(max-width: 760px) 100vw, 300px";
 }

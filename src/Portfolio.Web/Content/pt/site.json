@@ -22,34 +22,29 @@
   },
   "home": {
     "title": "Mateus Ceccagno · AI Engineer · .NET",
-    "description": "Mateus Prado Ceccagno, AI Engineer. Constrói com IA sobre .NET moderno e Azure, com experiência em sistemas legados Microsoft.",
+    "description": "Mateus Prado Ceccagno, AI Engineer com base em .NET. C#, ASP.NET Core e Azure em produção desde 2021; apps com LLM, RAG e agentes feitos em público.",
     "eyebrow": "Mateus Prado Ceccagno",
     "openToRoles": "Aberto a vagas em IA",
     "headline": "AI Engineer. *Com base em .NET.*",
-    "lead": "Construo com IA sobre **.NET** moderno e **Azure**, com experiência em sistemas legados Microsoft, do VB6 ao WebForms.",
+    "lead": "Software em produção com **C#, ASP.NET Core e Azure** desde 2021. Agora construindo **apps com LLM, RAG e agentes** em público, um projeto por vez.",
     "ctaPrimary": "Ver projetos",
     "ctaSecondary": "Falar comigo",
-    // A ordem importa: IA primeiro, legado por último.
+    // Só dois blocos: .NET moderno (a base, tile grande) primeiro, LLMs (a direção) depois. Legado é uma frase, não um bloco.
     "edge": {
       "tag": "O que eu trago",
-      "title": "IA, .NET moderno *e o legado por baixo.*",
+      "title": ".NET no centro, *LLMs em cima.*",
       "items": [
         {
-          "icon": "spark",
-          "title": "IA no processo",
-          "text": "Ferramentas de IA aceleram como leio e escrevo código. Decisões, validação e testes ficam comigo."
-        },
-        {
           "icon": "stack",
-          "title": ".NET moderno e Azure",
-          "text": "Este site roda nisso.",
-          "chips": [ ".NET 11", "ASP.NET Core", "Blazor", "Docker", "CI/CD", "Azure Container Apps", "Bicep" ]
+          "title": ".NET e Azure",
+          "text": "Em produção desde 2021, e este site roda nisso. Fluente no lado legado (VB6, WebForms) quando uma migração pede.",
+          "chips": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "SQL Server", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep" ]
         },
         {
-          "icon": "archive",
-          "title": "Base em legado",
-          "text": "Consigo ler o código que ninguém documentou.",
-          "chips": [ "VB6", "ASP clássico", "WebForms", "VB.NET", "SQL Server" ]
+          "icon": "spark",
+          "title": "Engenharia de LLM",
+          "text": "Construindo em público: RAG, agentes e fine-tuning, cada um medido com evals.",
+          "chips": [ "Python", "OpenAI · Anthropic · Gemini", "RAG", "Embeddings", "Agentes / tool calling", "QLoRA", "Evals" ]
         }
       ]
     },
@@ -70,13 +65,14 @@
     // Chaves opcionais ("note", "aiNote", "pipeline", "next") existem nos dois idiomas ou em nenhum.
     // Métricas: só números reais e públicos.
     "metaTitle": "Projetos · Mateus Ceccagno",
-    "description": "Projetos de Mateus Prado Ceccagno, AI Engineer: este site no Azure e projetos de engenharia de IA feitos em público.",
+    "description": "Projetos de Mateus Prado Ceccagno, AI Engineer com base em .NET: este site no Azure e projetos de engenharia de IA feitos em público.",
     "title": "O que eu *construo.*",
-    "intro": "Artefatos reais, código aberto. Projetos de engenharia de IA entram aqui conforme ficam prontos.",
+    "intro": "Um sistema no ar e projetos de engenharia de IA feitos em público. Cada um chega aqui, com código, quando fica pronto.",
     "statusLabels": {
       "live": "No ar",
       "open": "Código aberto",
-      "wip": "Em andamento"
+      "wip": "Em andamento",
+      "soon": "Em breve"
     },
     "items": [
       {
@@ -85,7 +81,6 @@
         "status": "live",
         "title": "prace.dev",
         "tagline": "Este site. Bilíngue, renderizado no servidor, publicado e protegido por pipelines.",
-        "note": "Código público. Textos e marca não podem ser reutilizados.",
         "highlights": [
           "ASP.NET Core 11 com Blazor Static SSR, sem framework no cliente",
           "GitHub Actions: testes, imagem Docker, deploy no Azure Container Apps",
@@ -105,26 +100,88 @@
           { "text": "Ver no GitHub", "url": "https://github.com/teo-prace/prace", "kind": "repo" },
           { "text": "Abrir site", "url": "https://prace.dev", "kind": "site" }
         ]
+      },
+      {
+        "slug": "llm-engineering-lab",
+        "featured": false,
+        "status": "wip",
+        "title": "LLM Engineering Lab",
+        "tagline": "Oito projetos práticos com LLM, da primeira chamada de API a agentes autônomos. Feito em público, uma semana por vez.",
+        "note": "O repositório fica público quando a primeira semana estiver pronta.",
+        "highlights": [
+          "Modelos de ponta e open source lado a lado: OpenAI, Anthropic, Gemini, Ollama",
+          "Assistentes com tool calling e interface em Gradio: texto, voz e imagem",
+          "RAG com chunking, embeddings e avaliação de busca (Recall@K, MRR)",
+          "Fine-tuning: um modelo de ponta e QLoRA em um modelo aberto"
+        ],
+        "metrics": [],
+        "tags": [ "Python", "LiteLLM", "LangChain", "Gradio", "Hugging Face", "Chroma", "QLoRA" ],
+        "links": []
+      },
+      {
+        "slug": "legacy-to-csharp-benchmark",
+        "featured": false,
+        "status": "soon",
+        "title": "Legado para C#, por LLM",
+        "tagline": "Qual LLM transforma VB antigo em C# moderno e correto? Um benchmark em que o dotnet compila e testes julgam cada resposta.",
+        "highlights": [
+          "Os mesmos trechos legados, vários modelos de ponta e abertos",
+          "C# gerado compilado e executado com dotnet, saídas conferidas por testes",
+          "Ranking por correção e velocidade"
+        ],
+        "metrics": [],
+        "tags": [ "C#", ".NET", "VB.NET", "Geração de código", "Benchmark" ],
+        "links": []
+      },
+      {
+        "slug": "migration-playbook-rag",
+        "featured": false,
+        "status": "soon",
+        "title": "RAG do Playbook de Migração",
+        "tagline": "Pergunte qualquer coisa a um playbook de migração .NET. Respostas com fonte e uma nota para cada resposta.",
+        "highlights": [
+          "Chunking e embeddings em um banco vetorial",
+          "Busca medida com Recall@K e MRR em um conjunto de testes próprio",
+          "LLM como juiz da qualidade das respostas"
+        ],
+        "metrics": [],
+        "tags": [ "RAG", "Embeddings", "Chroma", "Evals" ],
+        "links": []
+      },
+      {
+        "slug": "autonomous-agents",
+        "featured": false,
+        "status": "soon",
+        "title": "Agentes autônomos",
+        "tagline": "Um time de agentes que varre feeds, precifica ofertas com um modelo ajustado e avisa quando uma vale a pena.",
+        "highlights": [
+          "Um agente planejador coordena o leitor de feeds, o precificador e o mensageiro",
+          "Modelo aberto ajustado servido no Modal, mais RAG sobre um catálogo de produtos",
+          "Alertas por e-mail quando aparece algo que vale a pena"
+        ],
+        "metrics": [],
+        "tags": [ "Agentes", "Tool calling", "QLoRA", "Modal", "RAG" ],
+        "links": []
       }
     ],
     // Card provisório depois dos itens. Não é um projeto: sem nome de projeto. Remova a chave para esconder.
     "next": {
-      "tag": "Próximo",
-      "title": "Primeiro projeto de IA: *em breve.*",
-      "text": "Estou construindo em público. Acompanhe o processo no LinkedIn.",
+      "tag": "Acompanhe",
+      "title": "Feito em público, *semana a semana.*",
+      "text": "Novos projetos entram aqui conforme ficam prontos. O andamento sai primeiro no LinkedIn.",
       "linkText": "Acompanhar no LinkedIn"
     }
   },
   "experience": {
     "tag": "Experiência",
-    "title": "Em tecnologia *desde 2020.*",
+    "title": "Em tecnologia *desde 2021.*",
     "more": "Mais sobre mim",
     "items": [
       {
         "org": "Banrisul",
         "icon": "bank",
         "sector": "Setor bancário",
-        "role": "Consórcio no app",
+        "role": "App bancário, funcionalidade de consórcio",
         "short": "Do MVP ao produto em 2 anos, Scrum. **Segue em produção.**",
         "detail": "Construí do MVP ao produto a funcionalidade de consórcio do app do banco, por 2 anos em time Scrum: refinamento com o negócio, entregas incrementais, apresentações para stakeholders. Virou um produto do banco e segue em produção.",
         "tags": [ "MVP", "Scrum", "Setor bancário" ]
@@ -134,9 +191,9 @@
         "icon": "map-pin",
         "sector": "Construção civil",
         "role": "Plataforma BIM",
-        "short": "Inspeções de obra geolocalizadas por GPS no Google Maps. .NET Core + AngularJS.",
+        "short": "Back-end .NET Core de uma plataforma BIM: inspeções geolocalizadas por GPS, migrations com EF.",
         "detail": "Atuei na aplicação como um todo, AngularJS no front-end e .NET Core no back-end. Ajudei a georreferenciar as inspeções de campo no Google Maps a partir do GPS dos celulares, permitindo verificar cada vistoria no local, e participei da normalização do banco com Entity Framework Migrations.",
-        "tags": [ ".NET Core", "AngularJS", "Entity Framework", "Google Maps", "BIM" ]
+        "tags": [ ".NET Core", "Entity Framework", "Google Maps API", "BIM" ]
       }
     ]
   },
@@ -148,37 +205,32 @@
   },
   "about": {
     "metaTitle": "Sobre · Mateus Ceccagno",
-    "description": "Mateus Prado Ceccagno: AI Engineer, em tecnologia desde 2020. Banco e construção civil, .NET moderno e Azure, base em legado Microsoft.",
+    "description": "Mateus Prado Ceccagno: AI Engineer com base em .NET. Stack Microsoft desde 2021, agora construindo apps com LLM, RAG e agentes em público.",
     "title": "Oi, eu sou o *Mateus.*",
-    "lead": "**AI Engineer** em .NET moderno e Azure.",
-    "portraitAlt": "Retrato ilustrado do Mateus, de blazer azul-marinho e camiseta branca",
+    "lead": "**AI Engineer** com base em .NET: C# e Azure em produção, agora apps com LLM, RAG e agentes.",
+    "portraitAlt": "Avatar provisório, a foto do Mateus chega em breve",
     "paragraphs": [
-      "Sou Mateus Prado Ceccagno. Trabalho com tecnologia **desde 2020**, principalmente em sistemas em que precisão é requisito do negócio.",
-      "Hoje eu construo com IA. Uso para ler e escrever código mais rápido. As decisões, a validação e os testes são meus.",
-      "Também tenho experiência com sistemas legados de grande porte no setor público (VB6, ASP, VB.NET, SQL Server).",
+      "Sou Mateus Prado Ceccagno. Desenvolvo em sistemas Microsoft **desde 2021**, em sistemas bancários e de construção civil.",
+      "Agora estou somando engenharia de IA a essa base, na prática: apps com LLM, RAG, agentes com tool calling e fine-tuning, cada um público e medido. Uso IA para programar mais rápido; as decisões e os testes continuam meus.",
       "*Prace* vem dos meus sobrenomes, **Pra**do **Ce**ccagno."
     ],
     "stackTag": "Stack",
-    "stackTitle": ".NET moderno, *com raízes no legado.*",
+    "stackTitle": ".NET no centro, *LLMs em cima.*",
     "stack": [
       {
-        "name": ".NET moderno e nuvem",
-        "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "Docker", "CI/CD", "GitHub Actions", "Azure Container Apps", "Bicep" ]
+        "name": ".NET e nuvem",
+        "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "SQL Server", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep", "VB.NET", "VB6", "ASP.NET WebForms", "ASP clássico" ]
       },
       {
-        "name": "Legado Microsoft",
-        "items": [ "VB6", "ASP clássico", "ASP.NET WebForms", "VB.NET", ".NET Framework", "SQL Server" ]
-      },
-      {
-        "name": "Também",
-        "items": [ "Angular", "AngularJS", "Kubernetes", "Scrum" ]
+        "name": "Engenharia de IA",
+        "items": [ "Python", "APIs da OpenAI, Anthropic e Gemini", "RAG", "Embeddings", "Chroma", "Agentes e tool calling", "LangChain", "Hugging Face", "QLoRA", "Evals" ]
       }
     ],
     "howTag": "Como eu trabalho",
     "howTitle": "Princípios.",
     "how": [
       "Entender o sistema antes de mudar.",
-      "Nada vai para produção sem teste.",
+      "Nada vai para produção sem teste. Para um modelo, o teste é uma avaliação.",
       "A IA me acelera. Não decide por mim."
     ]
   },
@@ -200,9 +252,9 @@
   },
   "articles": {
     "metaTitle": "Artigos · Mateus Ceccagno",
-    "description": "Notas sobre .NET moderno, sistemas legados e construção com IA.",
+    "description": "Notas sobre construir com LLMs e .NET.",
     "title": "Artigos",
-    "intro": "Notas sobre .NET moderno, legado e construção com IA.",
+    "intro": "Notas sobre construir com LLMs e .NET.",
     "empty": "Em breve.",
     "readMore": "Ler artigo",
     "backToList": "Todos os artigos",
