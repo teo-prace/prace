@@ -3,7 +3,10 @@
 @inject ArticleService ArticleService
 @inject IOptions<FeatureOptions> Features
 
-<PageTitle>@C.Articles.Title · @Brand</PageTitle>
+<PageTitle>@C.Articles.MetaTitle</PageTitle>
+<HeadContent>
+    <meta name="description" content="@C.Articles.Description" />
+</HeadContent>
 
 <PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.Articles" Title="@C.Articles.Title" Lead="@C.Articles.Intro" />
 

@@ -1,0 +1,44 @@
+@inject IOptions<SiteOptions> Site
+@*
+    Lista de projetos: todos os itens de projects.items, na ordem, e o card provisório (projects.next).
+    Na Home vem com título e link para /projects; na página /projects, só a lista (o título fica no topo).
+*@
+
+<section class="sec projects">
+    <div class="wrap">
+        @if (ShowHeading)
+        {
+            <div class="sec-head">
+                <p class="sec-tag">@C.Home.ProjectsTag</p>
+                <h2 class="title">@Rich.Render(C.Home.ProjectsTitle)</h2>
+            </div>
+        }
+        <div class="cell-grid cols-2 project-list">
+            @foreach (var item in C.Projects.Items)
+            {
+                <ProjectCard Item="item" Labels="C.Projects.StatusLabels" />
+            }
+            @if (C.Projects.Next is { } next)
+            {
+                <article class="cell project-next">
+                    <h3 class="project-title">@Rich.Render(next.Title)</h3>
+                    <p>@next.Text</p>
+                    @if (!string.IsNullOrEmpty(Site.Value.LinkedInUrl))
+                    {
+                        <a class="cell-more mono-label" href="@Site.Value.LinkedInUrl" rel="noopener" target="_blank">@next.LinkText →</a>
+                    }
+                </article>
+            }
+        </div>
+        @if (ShowHeading)
+        {
+            <p class="sec-more"><a class="btn btn-ghost" href="/@Lang/projects">@C.Home.AllProjects →</a></p>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Lang { get; set; } = "";
+    [Parameter, EditorRequired] public SiteContent C { get; set; } = default!;
+    [Parameter] public bool ShowHeading { get; set; }
+}

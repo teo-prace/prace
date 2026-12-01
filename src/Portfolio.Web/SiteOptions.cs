@@ -3,7 +3,12 @@ namespace Portfolio.Web;
 // Dados de marca e contato, configurados em appsettings.json (seção "Site").
 public sealed class SiteOptions
 {
+    // Marca do logo.
     public string Brand { get; set; } = "";
+    // Nome nos títulos das páginas (<title>). Ex.: "Projetos · Mateus Ceccagno".
+    public string Name { get; set; } = "";
+    // Assinatura no rodapé, antes do nome completo.
+    public string Signature { get; set; } = "";
     // Nome completo do responsável (rodapé). Quando houver CNPJ, pode virar a razão social.
     public string Owner { get; set; } = "";
     public string Email { get; set; } = "";

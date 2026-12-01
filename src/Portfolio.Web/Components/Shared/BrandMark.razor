@@ -1,19 +1,24 @@
 @inject IOptions<FeatureOptions> Features
 @inject IOptions<SiteOptions> Site
+@inject ContentService ContentService
 @*
     Logo do header. Com o laboratório de marca ligado (/brand, só em Development), renderiza todas as
     variantes e o CSS mostra a escolhida (atributo data-logo no <html>). Em produção, renderiza só a
     variante de Site:Logo, para não poluir o texto da página (buscadores, leitores e IAs leem tudo).
 *@
 
-<a class="logo brand-mark @(Features.Value.BrandLab ? "" : "brand-mark-fixed") @Class" href="/@Lang" aria-label="@(Lang == "pt" ? "Prace — início" : "Prace — home")">
+@{
+    var c = ContentService.Get(Lang);
+}
+
+<a class="logo brand-mark @(Features.Value.BrandLab ? "" : "brand-mark-fixed") @Class" href="/@Lang" aria-label="@c.Nav.HomeAria">
     @foreach (var v in Features.Value.BrandLab ? PraceLogo.Variants : [Site.Value.Logo])
     {
-        <PraceLogo Variant="@v" Subtitle="@(Lang == "pt" ? "MODERNIZAÇÃO DE LEGADO" : "LEGACY MODERNIZATION")" />
+        <PraceLogo Variant="@v" Subtitle="@c.Brand.LogoSubtitle" />
     }
 </a>
 
 @code {
-    [Parameter] public string Lang { get; set; } = "pt";
+    [Parameter] public string Lang { get; set; } = ContentService.DefaultLanguage;
     [Parameter] public string? Class { get; set; }
 }

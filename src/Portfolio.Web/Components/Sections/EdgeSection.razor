@@ -1,0 +1,28 @@
+@* O que eu trago: IA primeiro, legado por último (a ordem vem do site.json → home.edge). *@
+@{
+    var edge = C.Home.Edge;
+}
+
+<section class="sec edge">
+    <div class="wrap">
+        <div class="sec-head">
+            <p class="sec-tag">@edge.Tag</p>
+            <h2 class="title">@Rich.Render(edge.Title)</h2>
+        </div>
+        <ol class="cell-grid edge-list">
+            @for (var i = 0; i < edge.Items.Count; i++)
+            {
+                var item = edge.Items[i];
+                <li class="cell">
+                    <span class="num">@((i + 1).ToString("00"))</span>
+                    <h3>@item.Title</h3>
+                    <p>@item.Text</p>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public SiteContent C { get; set; } = default!;
+}

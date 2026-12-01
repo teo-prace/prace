@@ -1,7 +1,10 @@
 @page "/{Lang}/privacy"
 @inherits LocalizedPage
 
-<PageTitle>@C.Nav.Privacy · @Brand</PageTitle>
+<PageTitle>@C.Privacy.MetaTitle</PageTitle>
+<HeadContent>
+    <meta name="description" content="@C.Privacy.Description" />
+</HeadContent>
 
 <PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.Privacy" Title="@C.Privacy.Title" Lead="@C.Privacy.Lead" />
 

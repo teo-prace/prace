@@ -1,0 +1,10 @@
+@inject IOptions<FeatureOptions> Features
+@* Selo "aberto a vagas". Some com Features:OpenToRoles = false. *@
+@if (Features.Value.OpenToRoles)
+{
+    <p class="open-to-roles"><span class="status-dot" aria-hidden="true"></span>@Text</p>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+}

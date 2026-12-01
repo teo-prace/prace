@@ -3,6 +3,7 @@
     <div class="wrap @(Aside is null ? "" : "hero-split")">
         <div>
             <p class="breadcrumb"><a href="/@Lang">@Home</a> / @Crumb</p>
+            @BeforeTitle
             <h1 class="display">@Rich.Render(Title)</h1>
             @if (!string.IsNullOrEmpty(Lead))
             {
@@ -23,6 +24,8 @@
     [Parameter, EditorRequired] public string Crumb { get; set; } = "";
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter] public string? Lead { get; set; }
+    // Logo acima do título (ex.: selo "aberto a vagas" no Contato).
+    [Parameter] public RenderFragment? BeforeTitle { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public RenderFragment? Aside { get; set; }
 }

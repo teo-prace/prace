@@ -11,9 +11,14 @@
 @inject IOptions<SiteOptions> Site
 @inject ILogger<Contact> Logger
 
-<PageTitle>@C.Nav.Contact · @Brand</PageTitle>
+<PageTitle>@C.Contact.MetaTitle</PageTitle>
+<HeadContent>
+    <meta name="description" content="@C.Contact.Description" />
+</HeadContent>
 
-<PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.Contact" Title="@C.Contact.Title" Lead="@C.Contact.Intro" />
+<PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.Contact" Title="@C.Contact.Title" Lead="@C.Contact.Intro">
+    <BeforeTitle><OpenToRoles Text="@C.Home.OpenToRoles" /></BeforeTitle>
+</PageHero>
 
 <section class="sec">
     <div class="wrap contact">

@@ -2,7 +2,8 @@
 @inject IOptions<FeatureOptions> Features
 
 @{
-    var latest = Features.Value.Articles ? Articles.List(Lang).Take(3).ToList() : [];
+    // Fora da Home por padrão (Features:HomeArticles). A página /articles e o menu não dependem disto.
+    var latest = Features.Value.Articles && Features.Value.HomeArticles ? Articles.List(Lang).Take(3).ToList() : [];
 }
 
 @if (latest.Count > 0)

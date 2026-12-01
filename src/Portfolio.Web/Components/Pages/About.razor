@@ -1,13 +1,16 @@
 @page "/{Lang}/about"
 @inherits LocalizedPage
 
-<PageTitle>@C.Nav.About · @Brand</PageTitle>
+<PageTitle>@C.About.MetaTitle</PageTitle>
+<HeadContent>
+    <meta name="description" content="@C.About.Description" />
+</HeadContent>
 
 <PageHero Lang="@Lang" Home="@C.Nav.Home" Crumb="@C.Nav.About" Title="@C.About.Title" Lead="@C.About.Lead">
     <Aside><Portrait Alt="@C.About.PortraitAlt" Eager="true" /></Aside>
 </PageHero>
 
-<section class="sec">
+<section class="sec about-bio">
     <div class="wrap prose">
         @foreach (var paragraph in C.About.Paragraphs)
         {
@@ -16,7 +19,9 @@
     </div>
 </section>
 
-<section class="sec">
+<ExperienceSection Lang="@Lang" C="C" />
+
+<section class="sec about-stack">
     <div class="wrap">
         <div class="sec-head">
             <p class="sec-tag">@C.About.StackTag</p>
@@ -39,7 +44,7 @@
     </div>
 </section>
 
-<section class="sec">
+<section class="sec about-principles">
     <div class="wrap">
         <div class="sec-head">
             <p class="sec-tag">@C.About.HowTag</p>
@@ -56,3 +61,5 @@
         </ol>
     </div>
 </section>
+
+<ClosingSection Lang="@Lang" C="C" />

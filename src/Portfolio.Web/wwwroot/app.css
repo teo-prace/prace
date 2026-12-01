@@ -612,93 +612,6 @@ main { counter-reset: sec; }
     align-items: center;
 }
 
-/* Card "terminal" de auditoria: sempre escuro, nos dois temas */
-.terminal {
-    border: 1px solid #2A2F35;
-    border-radius: 4px;
-    background: #15191D;
-    color: #F2F2F2;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    overflow: hidden;
-}
-
-.terminal-bar {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 16px;
-    border-bottom: 1px solid #2A2F35;
-}
-
-.dots { display: inline-flex; gap: 6px; }
-.dots i { width: 9px; height: 9px; border-radius: 50%; background: #3A4047; }
-
-.terminal-title {
-    flex: 1;
-    color: #D1D5DB;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
-.terminal-count {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--a-d);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-
-.dot-red {
-    display: inline-block;
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--red);
-    box-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
-}
-
-.terminal-group {
-    padding: 10px 16px;
-    border-bottom: 1px solid #2A2F35;
-    background: #12161A;
-    color: #A1A6AD;
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
-.terminal-row {
-    display: grid;
-    grid-template-columns: 8px minmax(0, 1.5fr) minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 14px;
-    padding: 11px 16px;
-    border-bottom: 1px solid #22272D;
-}
-
-.t-name { font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500; color: #F2F2F2; }
-.t-detail { color: #A1A6AD; font-size: 0.72rem; }
-.t-value { color: #F2F2F2; font-size: 0.74rem; text-align: right; }
-
-.terminal-foot {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    padding: 12px 16px;
-    background: color-mix(in srgb, var(--a-d) 7%, transparent);
-    color: var(--a-d);
-    font-size: 0.68rem;
-    line-height: 1.55;
-}
-
 /* Duas colunas: texto à esquerda, lista à direita */
 .split {
     display: grid;
@@ -945,6 +858,51 @@ main { counter-reset: sec; }
 
 .privacy-updated { margin-top: 28px; }
 
+/* Selo "aberto a vagas" e status dos projetos: ponto verde + texto mono */
+.status-dot {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tag-text);
+}
+
+.open-to-roles,
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--tag-border);
+    border-radius: 999px;
+    color: var(--tag-text);
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.open-to-roles { margin: 0 0 22px; padding: 6px 14px; font-size: 0.72rem; }
+.status-chip { padding: 3px 10px; font-size: 0.64rem; white-space: nowrap; }
+
+/* Projetos (Home e /projects) */
+.project-card, .project-next { gap: 20px; }
+.project-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.project-card h3.project-title, .project-next h3.project-title { margin: 0; font-size: 1.45rem; }
+.project-tagline { color: var(--heading) !important; }
+.project-note { color: var(--muted) !important; font-size: 0.88rem; }
+.project-links { margin-top: auto; }
+
+.project-next {
+    border: 1px dashed var(--line);
+    background: transparent;
+    color: var(--muted);
+}
+.project-next p { color: var(--muted); }
+
+.sec-more { margin: 40px 0 0; }
+.experience-role { color: var(--muted); font-weight: 500; }
+.experience-tags { padding: 16px 0 0; }
+
 /* ---------- Responsivo ---------- */
 
 @media (max-width: 1080px) {
@@ -971,9 +929,6 @@ main { counter-reset: sec; }
     .case-rows > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 22px; }
     .chips { padding: 18px 22px; }
 
-    .terminal-row { grid-template-columns: 8px minmax(0, 1fr) auto; }
-    .t-detail { display: none; }
-    .terminal-foot { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 
     .direct { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--line-soft); }
     .footer-inner { grid-template-columns: minmax(0, 1fr); }
