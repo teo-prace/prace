@@ -20,5 +20,5 @@ Pendências de infraestrutura e ajustes pequenos. Ideias de funcionalidade ficam
 
 ## Aplicação
 
-- [ ] **`HEAD /` devolve 405.** Algumas ferramentas de SEO e verificadores de link usam `HEAD`.
+- [x] **`HEAD /` devolve 405.** Algumas ferramentas de SEO e verificadores de link usam `HEAD`.
   Mapear `/` para `GET` e `HEAD` (`app.MapMethods("/", ["GET", "HEAD"], ...)`).

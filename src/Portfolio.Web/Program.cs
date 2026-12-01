@@ -77,16 +77,24 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 
-// "/" redireciona para /pt ou /en conforme o idioma do navegador.
-app.MapGet("/", (HttpContext ctx) =>
+// "/" redireciona para /en (padrão) ou /pt quando o idioma preferido do navegador é português.
+// HEAD também, porque ferramentas de SEO e verificadores de link usam.
+app.MapMethods("/", [HttpMethods.Get, HttpMethods.Head], (HttpContext ctx) =>
 {
-    var preferred = ctx.Request.GetTypedHeaders().AcceptLanguage
-        .OrderByDescending(l => l.Quality ?? 1)
-        .Select(l => l.Value.Value ?? "")
-        .FirstOrDefault() ?? "";
-    var lang = preferred.Length == 0 || preferred.StartsWith("pt", StringComparison.OrdinalIgnoreCase) ? "pt" : "en";
+    ctx.Response.Headers.Vary = HeaderNames.AcceptLanguage;
+    var lang = ContentService.FromAcceptLanguage(ctx.Request.GetTypedHeaders().AcceptLanguage);
     return Results.Redirect($"/{lang}");
 });
+
+// Páginas antigas (site de consultoria): 301 para o equivalente atual. Idioma desconhecido continua 404.
+MapMoved("services", "about");
+MapMoved("cases", "projects");
+
+void MapMoved(string from, string to) =>
+    app.MapMethods($"/{{lang}}/{from}", [HttpMethods.Get, HttpMethods.Head], (string lang) =>
+        ContentService.IsSupported(lang)
+            ? Results.Redirect($"/{lang}/{to}", permanent: true)
+            : Results.NotFound());
 
 // Usado pelo Azure para saber se o contêiner está saudável.
 app.MapGet("/healthz", () => Results.Text("ok"));
@@ -100,7 +108,7 @@ app.MapGet("/sitemap.xml", (HttpContext ctx, ArticleService articles, IOptions<F
     var paths = new List<string>();
     foreach (var lang in ContentService.Languages)
     {
-        paths.AddRange([$"/{lang}", $"/{lang}/services", $"/{lang}/cases", $"/{lang}/about", $"/{lang}/contact", $"/{lang}/privacy"]);
+        paths.AddRange([$"/{lang}", $"/{lang}/projects", $"/{lang}/about", $"/{lang}/contact", $"/{lang}/privacy"]);
         if (features.Value.Articles && articles.List(lang).Count > 0)
         {
             paths.Add($"/{lang}/articles");
