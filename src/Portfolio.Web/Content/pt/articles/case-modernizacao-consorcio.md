@@ -99,7 +99,7 @@ configuração, sem publicar nada e sem reiniciar o sistema.
 | Bug da tela nova pego antes de ir ao ar | 1, um filtro que devolvia 12 linhas em vez de 50, sem erro nenhum |
 | Testes automatizados | 48 |
 
-## Como eu trabalho
+## O método
 
 Diagnóstico, plano em etapas pequenas e migração com o sistema rodando. Cada decisão importante ficou
 registrada com a evidência que a sustenta. O repositório tem o caminho inteiro: o sistema recebido, o
@@ -107,4 +107,4 @@ diagnóstico, os experimentos, as decisões e o sistema novo.
 
 Uso ferramentas de IA para ler e escrever código mais rápido. As decisões, a validação e os testes são meus.
 
-Tem um sistema parecido? [Vamos conversar](/pt/contact).
+Dúvidas sobre o método? [Fale comigo](/pt/contact).
