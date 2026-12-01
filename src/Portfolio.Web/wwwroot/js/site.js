@@ -14,9 +14,19 @@
         } catch (e) { }
     }
 
+    // Tema: o salvo (botão) vale; sem escolha, segue o sistema (prefers-color-scheme), com escuro como padrão.
+    var systemLight = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+
+    function effectiveTheme() {
+        var attr = root.getAttribute("data-theme");
+        if (attr === "light" || attr === "dark") return attr;
+        return systemLight && systemLight.matches ? "light" : "dark";
+    }
+
     function applyTheme(theme) {
-        var t = theme === "light" ? "light" : "dark";
-        root.setAttribute("data-theme", t);
+        if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+        else root.removeAttribute("data-theme");
+        var t = effectiveTheme();
         document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
             btn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
         });
@@ -44,7 +54,7 @@
     document.addEventListener("click", function (e) {
         var toggle = e.target.closest("[data-theme-toggle]");
         if (toggle) {
-            var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+            var next = effectiveTheme() === "light" ? "dark" : "light";
             store("theme", next);
             applyTheme(next);
             return;
@@ -74,6 +84,11 @@
     });
 
     applyAll();
+
+    // Sem tema salvo, acompanha a troca de tema do sistema.
+    if (systemLight && systemLight.addEventListener) {
+        systemLight.addEventListener("change", function () { if (!saved("theme")) applyTheme(null); });
+    }
 
     // A navegação do Blazor troca a página sem recarregar: reaplica as escolhas depois de cada troca.
     if (window.Blazor && Blazor.addEventListener) {
