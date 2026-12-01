@@ -38,11 +38,13 @@
         },
         {
           "title": ".NET moderno e Azure",
-          "text": ".NET 10, ASP.NET Core, Blazor, Docker, CI/CD, Azure Container Apps, Bicep. Este site roda nisso."
+          "text": "Este site roda nisso.",
+          "chips": [ ".NET 11", "ASP.NET Core", "Blazor", "Docker", "CI/CD", "Azure Container Apps", "Bicep" ]
         },
         {
           "title": "Base em legado",
-          "text": "VB6, ASP clássico, WebForms, VB.NET, SQL Server. Consigo ler o código que ninguém documentou."
+          "text": "Consigo ler o código que ninguém documentou.",
+          "chips": [ "VB6", "ASP clássico", "WebForms", "VB.NET", "SQL Server" ]
         }
       ]
     },
@@ -60,7 +62,7 @@
   "projects": {
     // Para adicionar um projeto: inclua um objeto em "items" aqui E em ../en/site.json (mesma posição,
     // mesmos slug/status/featured/links e mesma quantidade de metrics). Nenhuma mudança de código.
-    // Chaves opcionais ("note", "aiNote", "next") existem nos dois idiomas ou em nenhum.
+    // Chaves opcionais ("note", "aiNote", "pipeline", "next") existem nos dois idiomas ou em nenhum.
     // Métricas: só números reais e públicos.
     "metaTitle": "Projetos · Mateus Ceccagno",
     "description": "Projetos de Teo Prace, AI Engineer: este site no Azure e projetos de engenharia de IA feitos em público.",
@@ -86,6 +88,13 @@
           "Guarda de custo: um workflow agendado confere o gasto do mês no Azure e tira o site do ar acima de um limite"
         ],
         "metrics": [],
+        // Opcional: as etapas de entrega do .github/workflows/ci-cd.yml, mostradas como uma faixa no card.
+        "pipeline": {
+          "label": "Pipeline de entrega",
+          "steps": [ "Testes", "Imagem", "Deploy", "Smoke test" ],
+          "onFailLabel": "Se falhar",
+          "onFail": "Rollback"
+        },
         "tags": [ ".NET 11", "Blazor SSR", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep" ],
         "links": [
           { "text": "Ver no GitHub", "url": "https://github.com/teo-prace/prace", "kind": "repo" },
@@ -95,6 +104,7 @@
     ],
     // Card provisório depois dos itens. Não é um projeto: sem nome de projeto. Remova a chave para esconder.
     "next": {
+      "tag": "Próximo",
       "title": "Primeiro projeto de IA: *em breve.*",
       "text": "Estou construindo em público. Acompanhe o processo no LinkedIn.",
       "linkText": "Acompanhar no LinkedIn"
@@ -107,6 +117,7 @@
     "items": [
       {
         "org": "Banrisul",
+        "icon": "bank",
         "sector": "Setor bancário",
         "role": "Consórcio no app",
         "short": "Do MVP ao produto em 2 anos, Scrum. **Segue em produção.**",
@@ -115,6 +126,7 @@
       },
       {
         "org": "Construmarket",
+        "icon": "map-pin",
         "sector": "Construção civil",
         "role": "Plataforma BIM",
         "short": "Inspeções de obra geolocalizadas por GPS no Google Maps. .NET Core + AngularJS.",

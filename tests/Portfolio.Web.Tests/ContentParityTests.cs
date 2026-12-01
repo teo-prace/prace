@@ -88,6 +88,20 @@ public class ContentParityTests
         Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
     }
 
+    // Dados que não são texto (ícones da experiência) ficam iguais em todos os idiomas.
+    [Fact]
+    public void Experience_icons_match_across_languages()
+    {
+        string?[] Icons(string lang) => Load(lang).RootElement.GetProperty("experience").GetProperty("items")
+            .EnumerateArray()
+            .Select(i => i.TryGetProperty("icon", out var icon) ? icon.GetString() : null)
+            .ToArray();
+
+        var reference = Icons(ContentService.DefaultLanguage);
+        foreach (var lang in ContentService.Languages)
+            Assert.Equal(reference, Icons(lang));
+    }
+
     // Regras de texto: sem travessão, sem linguagem de consultoria e sem o kit no site.json.
     [Fact]
     public void Site_texts_follow_the_house_rules()

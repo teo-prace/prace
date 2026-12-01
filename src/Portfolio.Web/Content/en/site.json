@@ -38,11 +38,13 @@
         },
         {
           "title": "Modern .NET and Azure",
-          "text": ".NET 10, ASP.NET Core, Blazor, Docker, CI/CD, Azure Container Apps, Bicep. This site runs on it."
+          "text": "This site runs on it.",
+          "chips": [ ".NET 11", "ASP.NET Core", "Blazor", "Docker", "CI/CD", "Azure Container Apps", "Bicep" ]
         },
         {
           "title": "Legacy background",
-          "text": "VB6, classic ASP, WebForms, VB.NET, SQL Server. I can read the code nobody documented."
+          "text": "I can read the code nobody documented.",
+          "chips": [ "VB6", "classic ASP", "WebForms", "VB.NET", "SQL Server" ]
         }
       ]
     },
@@ -60,7 +62,7 @@
   "projects": {
     // To add a project: append one object to "items" here AND in ../pt/site.json (same position,
     // same slug/status/featured/links/metrics count). No code change needed.
-    // Optional keys ("note", "aiNote", "next") must exist in both languages or in neither.
+    // Optional keys ("note", "aiNote", "pipeline", "next") must exist in both languages or in neither.
     // Metrics: real, public numbers only.
     "metaTitle": "Projects · Mateus Ceccagno",
     "description": "Projects by Teo Prace, AI Engineer: this site on Azure, and AI engineering projects built in public.",
@@ -86,6 +88,13 @@
           "Cost guard: a scheduled workflow checks the month's Azure spend and takes the site offline above a limit"
         ],
         "metrics": [],
+        // Optional: the delivery steps from .github/workflows/ci-cd.yml, shown as a strip on the card.
+        "pipeline": {
+          "label": "Delivery pipeline",
+          "steps": [ "Test", "Image", "Deploy", "Smoke test" ],
+          "onFailLabel": "On fail",
+          "onFail": "Rollback"
+        },
         "tags": [ ".NET 11", "Blazor SSR", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep" ],
         "links": [
           { "text": "View on GitHub", "url": "https://github.com/teo-prace/prace", "kind": "repo" },
@@ -95,6 +104,7 @@
     ],
     // Placeholder card after the items. Not a project: no project name. Remove the key to hide it.
     "next": {
+      "tag": "Next",
       "title": "First AI project: *coming soon.*",
       "text": "I'm building it in public. Follow the process on LinkedIn.",
       "linkText": "Follow on LinkedIn"
@@ -107,6 +117,7 @@
     "items": [
       {
         "org": "Banrisul",
+        "icon": "bank",
         "sector": "Banking",
         "role": "Consórcio in the mobile app",
         "short": "MVP to product in 2 years, Scrum. **Still in production.**",
@@ -115,6 +126,7 @@
       },
       {
         "org": "Construmarket",
+        "icon": "map-pin",
         "sector": "Construction tech",
         "role": "BIM platform",
         "short": "GPS-geolocated site inspections on Google Maps. .NET Core + AngularJS.",

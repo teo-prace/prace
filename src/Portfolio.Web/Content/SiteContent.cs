@@ -76,6 +76,8 @@ public sealed class EdgeItem
 {
     public string Title { get; init; } = "";
     public string Text { get; init; } = "";
+    // Opcional: tecnologias mostradas como chips no bloco.
+    public List<string> Chips { get; init; } = [];
 }
 
 // Lista de projetos (Home e /{lang}/projects). Para adicionar um projeto, inclua um item em
@@ -124,6 +126,8 @@ public sealed class ProjectItem
     public List<ProjectMetric> Metrics { get; init; } = [];
     // Como a IA foi usada (curto e honesto).
     public string? AiNote { get; init; }
+    // Opcional: etapas de entrega (ex.: o CI/CD do projeto), mostradas como uma faixa no card.
+    public ProjectPipeline? Pipeline { get; init; }
     public List<string> Tags { get; init; } = [];
     public List<ProjectLink> Links { get; init; } = [];
 }
@@ -145,8 +149,19 @@ public sealed class ProjectLink
         || Url.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
 }
 
+public sealed class ProjectPipeline
+{
+    // aria-label da lista.
+    public string Label { get; init; } = "";
+    public List<string> Steps { get; init; } = [];
+    // Opcional: o que acontece quando uma etapa falha (ex.: rollback). Os dois juntos ou nenhum.
+    public string? OnFailLabel { get; init; }
+    public string? OnFail { get; init; }
+}
+
 public sealed class ProjectNext
 {
+    public string Tag { get; init; } = "";
     public string Title { get; init; } = "";
     public string Text { get; init; } = "";
     // O link vai para Site:LinkedInUrl.
@@ -165,6 +180,8 @@ public sealed class ExperienceContent
 public sealed class ExperienceItem
 {
     public string Org { get; init; } = "";
+    // Ícone do bloco: bank | map-pin | stack (veja Shared/Icon.razor). Igual nos dois idiomas.
+    public string? Icon { get; init; }
     public string Sector { get; init; } = "";
     public string Role { get; init; } = "";
     public string Short { get; init; } = "";
