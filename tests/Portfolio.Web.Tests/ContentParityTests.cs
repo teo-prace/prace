@@ -48,6 +48,65 @@ public class ContentParityTests
         Assert.True(missing.Count == 0, "Artigos sem tradução: " + string.Join(", ", missing));
     }
 
+    // Slug, status, destaque e links externos dos projetos são os mesmos em todos os idiomas;
+    // links internos usam o próprio idioma.
+    [Fact]
+    public void Projects_share_ids_status_and_external_links_across_languages()
+    {
+        var reference = Load(ContentService.DefaultLanguage).RootElement.GetProperty("projects").GetProperty("items");
+        var problems = new List<string>();
+
+        foreach (var lang in ContentService.Languages)
+        {
+            var items = Load(lang).RootElement.GetProperty("projects").GetProperty("items");
+            for (var i = 0; i < Math.Min(reference.GetArrayLength(), items.GetArrayLength()); i++)
+            {
+                var expected = reference[i];
+                var actual = items[i];
+                foreach (var key in new[] { "slug", "status" })
+                    if (expected.GetProperty(key).GetString() != actual.GetProperty(key).GetString())
+                        problems.Add($"[{lang}] projects.items[{i}].{key} diferente");
+                if (expected.GetProperty("featured").GetBoolean() != actual.GetProperty("featured").GetBoolean())
+                    problems.Add($"[{lang}] projects.items[{i}].featured diferente");
+                if (actual.GetProperty("highlights").GetArrayLength() > 4)
+                    problems.Add($"[{lang}] projects.items[{i}].highlights: no máximo 4");
+
+                var expectedLinks = expected.GetProperty("links").EnumerateArray().ToList();
+                var actualLinks = actual.GetProperty("links").EnumerateArray().ToList();
+                for (var j = 0; j < Math.Min(expectedLinks.Count, actualLinks.Count); j++)
+                {
+                    var url = actualLinks[j].GetProperty("url").GetString() ?? "";
+                    var expectedUrl = expectedLinks[j].GetProperty("url").GetString() ?? "";
+                    var ok = url.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                        ? url == expectedUrl
+                        : url.StartsWith($"/{lang}/", StringComparison.Ordinal);
+                    if (!ok) problems.Add($"[{lang}] projects.items[{i}].links[{j}].url: {url}");
+                }
+            }
+        }
+
+        Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+    }
+
+    // Regras de texto: sem travessão, sem linguagem de consultoria e sem o kit no site.json.
+    [Fact]
+    public void Site_texts_follow_the_house_rules()
+    {
+        var problems = new List<string>();
+        foreach (var lang in ContentService.Languages)
+        {
+            var text = File.ReadAllText(Path.Combine(Paths.ContentRoot(), lang, "site.json"));
+            if (text.Contains('—')) problems.Add($"[{lang}] travessão (—) no site.json");
+            foreach (var phrase in ContentRules.ForbiddenPhrases.Where(p => text.Contains(p, StringComparison.OrdinalIgnoreCase)))
+                problems.Add($"[{lang}] \"{phrase}\" no site.json");
+            foreach (var name in new[] { "legacy-to-dotnet10-consorcio", "CeCons" })
+                if (text.Contains(name, StringComparison.OrdinalIgnoreCase))
+                    problems.Add($"[{lang}] \"{name}\" no site.json");
+        }
+
+        Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+    }
+
     private static JsonDocument Load(string lang) =>
         JsonDocument.Parse(File.ReadAllText(Path.Combine(Paths.ContentRoot(), lang, "site.json")), Options);
 
