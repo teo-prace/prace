@@ -33,7 +33,7 @@
 <section class="sec about-stack" aria-labelledby="stack-title">
     <div class="wrap">
         <SectionHead Id="stack-title" Tag="@C.About.StackTag" Title="@C.About.StackTitle" />
-        <div class="bento bento-3">
+        <div class="bento bento-@Math.Clamp(C.About.Stack.Count, 2, 3)">
             @foreach (var group in C.About.Stack)
             {
                 <article class="tile stack-group">

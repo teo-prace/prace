@@ -22,35 +22,29 @@
   },
   "home": {
     "title": "Mateus Ceccagno · AI Engineer · .NET",
-    "description": "Mateus Prado Ceccagno, AI Engineer. Builds LLM apps, RAG pipelines and agents with Python and modern .NET, with a background in legacy Microsoft systems.",
+    "description": "Mateus Prado Ceccagno, AI Engineer on modern .NET. Production C#, ASP.NET Core and Azure since 2020; LLM apps, RAG and agents built in public.",
     "eyebrow": "Mateus Prado Ceccagno",
     "openToRoles": "Open to AI engineering roles",
-    "headline": "AI Engineer. *Built on .NET.*",
-    "lead": "I build **LLM apps, RAG and agents** with Python and modern **.NET**, on a background of legacy Microsoft systems, from VB6 to WebForms.",
+    "headline": "AI Engineer. *Built on modern .NET.*",
+    "lead": "Production software in **C#, ASP.NET Core and Azure** since 2020. Now building **LLM apps, RAG and agents** in public, one project at a time.",
     "ctaPrimary": "See projects",
     "ctaSecondary": "Get in touch",
-    // The order matters: AI first, legacy last.
+    // Two blocks only: modern .NET (the base, big tile) first, LLMs (the direction) second. Legacy is one clause, not a block.
     "edge": {
       "tag": "What I bring",
-      "title": "LLMs, modern .NET, *and the legacy underneath.*",
+      "title": "Modern .NET at the core, *LLMs on top.*",
       "items": [
-        {
-          "icon": "spark",
-          "title": "LLM engineering",
-          "text": "From prompt to agent, measured before it ships.",
-          "chips": [ "OpenAI · Anthropic · Gemini", "RAG", "Embeddings", "Vector DBs", "Tool calling", "Agents", "LoRA / QLoRA", "Hugging Face", "Evals" ]
-        },
         {
           "icon": "stack",
           "title": "Modern .NET and Azure",
-          "text": "This site runs on it.",
-          "chips": [ ".NET 11", "ASP.NET Core", "Blazor", "Docker", "CI/CD", "Azure Container Apps", "Bicep" ]
+          "text": "In production since 2020, and this site runs on it. Fluent in the legacy side (VB6, WebForms) when a migration needs it.",
+          "chips": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "SQL Server", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep" ]
         },
         {
-          "icon": "archive",
-          "title": "Legacy background",
-          "text": "I can read the code nobody documented.",
-          "chips": [ "VB6", "Classic ASP", "WebForms", "VB.NET", "SQL Server" ]
+          "icon": "spark",
+          "title": "LLM engineering",
+          "text": "Building in public: RAG, agents and fine-tuning, each one measured with evals.",
+          "chips": [ "Python", "OpenAI · Anthropic · Gemini", "RAG", "Embeddings", "Agents / tool calling", "QLoRA", "Evals" ]
         }
       ]
     },
@@ -71,9 +65,9 @@
     // Optional keys ("note", "aiNote", "pipeline", "next") must exist in both languages or in neither.
     // Metrics: real, public numbers only.
     "metaTitle": "Projects · Mateus Ceccagno",
-    "description": "Projects by Mateus Prado Ceccagno, AI Engineer: this site on Azure, and AI engineering projects built in public.",
+    "description": "Projects by Mateus Prado Ceccagno, AI Engineer on modern .NET: this site on Azure, and AI engineering projects built in public.",
     "title": "Things I *build.*",
-    "intro": "Real artifacts, open code. AI engineering projects are built in public and land here as they ship.",
+    "intro": "One live system, and AI engineering projects built in public. Each one lands here, with code, as it ships.",
     "statusLabels": {
       "live": "Live",
       "open": "Open source",
@@ -87,7 +81,6 @@
         "status": "live",
         "title": "prace.dev",
         "tagline": "This site. Bilingual, server-rendered, shipped and guarded by pipelines.",
-        "note": "Code is public. Text and brand are not reusable.",
         "highlights": [
           "ASP.NET Core 11 with Blazor Static SSR, no client framework",
           "GitHub Actions: tests, Docker image, deploy to Azure Container Apps",
@@ -130,7 +123,7 @@
         "featured": false,
         "status": "soon",
         "title": "Legacy to C#, by LLM",
-        "tagline": "Which model modernizes legacy Microsoft code best? A benchmark from VB to modern C#, checked by tests.",
+        "tagline": "Which LLM turns old VB into correct, modern C#? A benchmark where dotnet compiles and tests judge every answer.",
         "highlights": [
           "The same legacy snippets, several frontier and open models",
           "Generated C# compiled and run with dotnet, outputs checked by tests",
@@ -160,7 +153,7 @@
         "featured": false,
         "status": "soon",
         "title": "Autonomous agents",
-        "tagline": "A team of agents that scans feeds, prices deals with a fine-tuned model and flags AI engineering roles that fit.",
+        "tagline": "A team of agents that scans feeds, prices deals with a fine-tuned model and sends an alert when one is worth a look.",
         "highlights": [
           "A planning agent coordinates the scanner, the pricer and the messenger",
           "Fine-tuned open model served on Modal, plus RAG over a product catalog",
@@ -188,7 +181,7 @@
         "org": "Banrisul",
         "icon": "bank",
         "sector": "Banking",
-        "role": "Consórcio in the mobile app",
+        "role": "Mobile banking, consórcio feature",
         "short": "MVP to product in 2 years, Scrum. **Still in production.**",
         "detail": "Built the consórcio (group-purchase financing) feature in the bank's mobile app from MVP to product, over 2 years in a Scrum team: refinement with the business, incremental releases, stakeholder demos. It became one of the bank's products and is still in production.",
         "tags": [ "MVP", "Scrum", "Banking" ]
@@ -198,9 +191,9 @@
         "icon": "map-pin",
         "sector": "Construction tech",
         "role": "BIM platform",
-        "short": "GPS-geolocated site inspections on Google Maps. .NET Core + AngularJS.",
+        "short": ".NET Core back end for a BIM platform: GPS-geotagged site inspections, EF migrations.",
         "detail": "Worked across the application, AngularJS front end and .NET Core back end. Helped geotag field inspections on Google Maps from mobile GPS, so each visit could be verified on site, and took part in normalizing the database with Entity Framework Migrations.",
-        "tags": [ ".NET Core", "AngularJS", "Entity Framework", "Google Maps", "BIM" ]
+        "tags": [ ".NET Core", "Entity Framework", "Google Maps API", "BIM" ]
       }
     ]
   },
@@ -211,42 +204,32 @@
   },
   "about": {
     "metaTitle": "About · Mateus Ceccagno",
-    "description": "Mateus Prado Ceccagno: AI Engineer building LLM apps, RAG and agents. In tech since 2020, modern .NET and Azure, legacy Microsoft background.",
+    "description": "Mateus Prado Ceccagno: AI Engineer on modern .NET. C# and Azure since 2020, now building LLM apps, RAG and agents in public.",
     "title": "Hi, I'm *Mateus.*",
-    "lead": "**AI Engineer**: LLM apps, RAG and agents, on modern .NET and Azure.",
+    "lead": "**AI Engineer** on modern .NET: production C# and Azure, now LLM apps, RAG and agents.",
     "portraitAlt": "Illustrated portrait of Mateus in a navy blazer and white T-shirt",
     "paragraphs": [
-      "I'm Mateus Prado Ceccagno. I've worked in tech **since 2020**, mostly on systems where accuracy is a business requirement.",
-      "Today I build with AI: LLM apps, RAG pipelines, tool-calling agents and fine-tuned models. I also use AI to read and write code faster. The decisions, the validation and the tests are mine.",
-      "I also have experience with large public-sector legacy systems (VB6, ASP, VB.NET, SQL Server).",
+      "I'm Mateus Prado Ceccagno. I've built software in C# and .NET **since 2020**, on banking and construction systems.",
+      "Now I'm moving into AI engineering the hands-on way: LLM apps, RAG, tool-calling agents and fine-tuning, each one public and measured. I use AI to code faster; the decisions and the tests stay mine.",
       "*Prace* comes from my last names, **Pra**do **Ce**ccagno."
     ],
     "stackTag": "Stack",
-    "stackTitle": "LLMs on top, *.NET at the core.*",
+    "stackTitle": ".NET at the core, *LLMs on top.*",
     "stack": [
       {
-        "name": "AI engineering",
-        "items": [ "Python", "OpenAI, Anthropic and Gemini APIs", "LiteLLM", "LangChain", "RAG", "Embeddings", "Chroma", "Hugging Face Transformers", "LoRA / QLoRA", "Agents", "Tool calling", "Gradio", "Ollama", "Modal", "Evals" ]
-      },
-      {
         "name": "Modern .NET and cloud",
-        "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "Docker", "CI/CD", "GitHub Actions", "Azure Container Apps", "Bicep" ]
+        "items": [ "C#", ".NET 11", "ASP.NET Core", "Blazor", "Entity Framework", "SQL Server", "Docker", "GitHub Actions", "Azure Container Apps", "Bicep", "VB.NET / WebForms (legacy)" ]
       },
       {
-        "name": "Legacy Microsoft",
-        "items": [ "VB6", "Classic ASP", "ASP.NET WebForms", "VB.NET", ".NET Framework", "SQL Server" ]
-      },
-      {
-        "name": "Also",
-        "items": [ "Angular", "AngularJS", "Kubernetes", "Scrum" ]
+        "name": "AI engineering",
+        "items": [ "Python", "OpenAI, Anthropic and Gemini APIs", "RAG", "Embeddings", "Chroma", "Agents and tool calling", "LangChain", "Hugging Face", "QLoRA", "Evals" ]
       }
     ],
     "howTag": "How I work",
     "howTitle": "Principles.",
     "how": [
       "Understand the system before changing it.",
-      "Nothing ships without a test.",
-      "No eval, no ship. A model is only as good as its measurements.",
+      "Nothing ships without a test. For a model, the test is an eval.",
       "AI speeds me up. It doesn't decide for me."
     ]
   },
@@ -310,7 +293,7 @@
     ]
   },
   "footer": {
-    "tagline": "AI Engineer · LLMs · .NET · Azure.",
+    "tagline": "AI Engineer · modern .NET · Azure.",
     "location": "Porto Alegre, Brazil · UTC−3"
   }
 }

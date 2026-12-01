@@ -12,7 +12,7 @@
                          LinkHref="@($"/{Lang}/projects")" LinkText="@C.Home.AllProjects" />
         }
         <div class="bento bento-work">
-            @foreach (var item in C.Projects.Items)
+            @foreach (var item in Limit > 0 ? C.Projects.Items.Take(Limit) : C.Projects.Items)
             {
                 <ProjectCard Item="item" Labels="C.Projects.StatusLabels" Level="@(ShowHeading ? 3 : 2)" />
             }
@@ -45,4 +45,6 @@
     [Parameter, EditorRequired] public string Lang { get; set; } = "";
     [Parameter, EditorRequired] public SiteContent C { get; set; } = default!;
     [Parameter] public bool ShowHeading { get; set; }
+    // Quantos projetos mostrar (0 = todos). A Home mostra só os primeiros; /projects mostra todos.
+    [Parameter] public int Limit { get; set; }
 }

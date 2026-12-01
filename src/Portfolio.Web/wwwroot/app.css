@@ -609,14 +609,15 @@ main > .sec:last-child { padding-bottom: var(--section); }
 /* O que eu trago */
 .bento-edge {
     grid-template-areas:
-        "port ai ai stack"
-        "port legacy legacy stack";
+        "port core core next"
+        "port core core next";
 }
 .bento-edge .tile-portrait { grid-area: port; }
-.edge-item-1 { grid-area: ai; }
+/* 1: .NET moderno (a base, tile grande) · 2: LLMs (a direção, com o ponto pulsando de "em andamento") */
+.edge-item-1 { grid-area: core; }
 .edge-item-1 h3 { font-size: clamp(24px, 2.6vw, 32px); }
 .edge-item-1 p:last-child { max-width: 46ch; margin-top: auto; font-size: 17px; }
-.edge-item-2 { grid-area: stack; }
+.edge-item-2 { grid-area: next; }
 .edge-item-2 .tile-note { display: flex; align-items: center; gap: 8px; margin-top: auto; }
 .edge-item-2 .tile-note::before {
     content: "";
@@ -627,11 +628,6 @@ main > .sec:last-child { padding-bottom: var(--section); }
     background: var(--accent);
     animation: pulse 2.4s ease-out infinite;
 }
-/* Legado: discreto, mas com contraste suficiente (texto --muted sobre --tile-2 passa de 4.5:1) */
-.edge-item-3 { grid-area: legacy; background: var(--tile-2); box-shadow: none; border-color: var(--line); }
-.edge-item-3 .icon-box { background: var(--chip); color: var(--muted); }
-.edge-item-3 .chips li { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
-.edge-item-3 .tile-note { color: var(--muted); }
 
 /* Projetos */
 .bento-work { align-items: start; }
@@ -730,8 +726,6 @@ main > .sec:last-child { padding-bottom: var(--section); }
 
 /* Sobre */
 .tile-prose { padding: clamp(26px, 4vw, 48px); }
-.stack-group:nth-child(2) { background: var(--tile-2); box-shadow: none; border-color: var(--line); }
-.stack-group:nth-child(2) .chips li { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 .tile.principle h3 { font-size: clamp(18px, 1.7vw, 21px); }
 
 /* Fechamento: uma ideia, centralizada */
@@ -868,9 +862,8 @@ main > .sec:last-child { padding-bottom: var(--section); }
     .bento-edge {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-areas:
-            "port ai"
-            "port stack"
-            "legacy legacy";
+            "port core"
+            "port next";
     }
     .bento-work { grid-template-columns: minmax(0, 1fr); }
     .project-card, .project-next { grid-column: auto; }
@@ -890,7 +883,7 @@ main > .sec:last-child { padding-bottom: var(--section); }
 
     .bento-edge {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "port" "ai" "stack" "legacy";
+        grid-template-areas: "port" "core" "next";
     }
     .bento-2, .bento-3 { grid-template-columns: minmax(0, 1fr); }
     .portrait-frame { min-height: 0; aspect-ratio: 4 / 3.6; }
